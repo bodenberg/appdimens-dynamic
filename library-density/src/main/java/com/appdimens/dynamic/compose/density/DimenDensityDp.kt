@@ -156,6 +156,11 @@ val Number.dsdpPxaPw: Float get() = this.toDynamicDensityPx(DpQualifier.SMALL_WI
 @get:Composable
 val Number.dsdpPxiPw: Float get() = this.toDynamicDensityPx(DpQualifier.SMALL_WIDTH, Inverter.SW_TO_PW, ignoreMultiWindows = true)
 @get:Composable
+val Number.dsdpPxiaPw: Float get() = this.toDynamicDensityPx(DpQualifier.SMALL_WIDTH, Inverter.SW_TO_PW, ignoreMultiWindows = true, applyAspectRatio = true)
+
+/** EN Old name of [dsdpPxiaPw]. PT Nome antigo de [dsdpPxiaPw]. */
+@Deprecated("Renamed to match the other variants", ReplaceWith("dsdpPxiaPw"))
+@get:Composable
 val Number.dsdpPwiaPx: Float get() = this.toDynamicDensityPx(DpQualifier.SMALL_WIDTH, Inverter.SW_TO_PW, ignoreMultiWindows = true, applyAspectRatio = true)
 
 /**

@@ -158,6 +158,11 @@ val Number.isdpPxaPw: Float get() = this.toDynamicInterpolatedPx(DpQualifier.SMA
 @get:Composable
 val Number.isdpPxiPw: Float get() = this.toDynamicInterpolatedPx(DpQualifier.SMALL_WIDTH, Inverter.SW_TO_PW, ignoreMultiWindows = true)
 @get:Composable
+val Number.isdpPxiaPw: Float get() = this.toDynamicInterpolatedPx(DpQualifier.SMALL_WIDTH, Inverter.SW_TO_PW, ignoreMultiWindows = true, applyAspectRatio = true)
+
+/** EN Old name of [isdpPxiaPw]. PT Nome antigo de [isdpPxiaPw]. */
+@Deprecated("Renamed to match the other variants", ReplaceWith("isdpPxiaPw"))
+@get:Composable
 val Number.isdpPwiaPx: Float get() = this.toDynamicInterpolatedPx(DpQualifier.SMALL_WIDTH, Inverter.SW_TO_PW, ignoreMultiWindows = true, applyAspectRatio = true)
 
 /**

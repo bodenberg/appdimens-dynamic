@@ -21,12 +21,13 @@ fun buildResizeStepsPx(minPx: Float, maxPx: Float, stepPx: Float): FloatArray {
     }
     val capacity = (((hi - lo) / stepPx).toInt() + 2).coerceIn(1, MAX_RESIZE_STEPS)
     val buf = FloatArray(capacity)
-    var x = lo
     val epsilon = stepPx * 1e-4f
     var count = 0
-    while (x <= hi + epsilon && count < capacity) {
-        buf[count] = min(x, hi)
-        x += stepPx
+    while (count < capacity) {
+        // lo + count * step, not a running sum: adding a Float step thousands of times drifts.
+        val x = lo + count * stepPx.toDouble()
+        if (!(x <= hi.toDouble() + epsilon)) break // also stops on NaN
+        buf[count] = min(x.toFloat(), hi)
         count++
     }
     if (count == 0) { buf[0] = lo; count = 1 }
