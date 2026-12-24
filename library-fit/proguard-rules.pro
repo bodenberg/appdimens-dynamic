@@ -17,6 +17,11 @@
 -optimizationpasses 10
 -allowaccessmodification
 
+# @Composable has BINARY retention, so it lives in RuntimeInvisibleAnnotations, which the default
+# files do not keep. Without it the consumer's compiler does not know that the function is composable
+# and calls it without the Composer: the app builds and then crashes with NoSuchMethodError.
+-keepattributes RuntimeInvisibleAnnotations,RuntimeInvisibleParameterAnnotations
+
 -keep public class com.appdimens.dynamic.code.fit.** { public protected *; }
 -keep public class com.appdimens.dynamic.compose.fit.** { public protected *; }
 

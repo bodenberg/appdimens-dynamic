@@ -4,7 +4,7 @@
 ################################################################################
 
 -keepnames public class com.appdimens.dynamic.code.units.** { public protected *; }
--keepnames public class com.appdimens.dynamic.compose.units.** { public protected *; }
+-keepnames public class com.appdimens.dynamic.compose.DimenPhysicalUnits { public protected *; }
 
 ################################################################################
 # Satellite internal helpers are NOT kept (static-only references, no

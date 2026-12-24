@@ -127,6 +127,18 @@ published**.
     only at consumer runtime, so none may be removed, but all may be
     optimized.
 
+- **`-keepattributes RuntimeInvisibleAnnotations`** — `@Composable` is a
+  BINARY-retention annotation. If R8 drops it, the consumer's compiler calls the
+  function without the `Composer`: the app builds, then crashes with
+  `NoSuchMethodError`. Every module's rules must have this line.
+
+**How it is checked:** the sample app compiles against `project(":library-*")`,
+so it does not see the AARs as published. The *Published AARs in a consumer app*
+workflow does: [`scripts/check-aar-api.py`](scripts/check-aar-api.py) compares the
+release AAR with the unminified debug AAR (public members and `@Composable`), and
+[`consumer-test/`](consumer-test) runs the composables of every module from the
+AARs, in a debug and in a minified app.
+
 **Result:** every app that depends on AppDimens gets pre-optimized bytecode —
 even in **debug** builds without minify — and the app's own release R8 pass
 shrinks the remaining surface per-app (via `consumer-rules.pro`).
