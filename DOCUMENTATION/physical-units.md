@@ -25,12 +25,12 @@ Pure helpers (`convertMmToCm`, `inchToMm`, …) are **math-only** between unit l
 
 ## How to use
 
-**Compose** (import `com.appdimens.dynamic.compose.mm`, `.cm`, `.inch`):
+**Compose** (import `com.appdimens.dynamic.compose.DimenPhysicalUnits.mm`, `.cm`, `.inch`):
 
 ```kotlin
 import androidx.compose.ui.unit.dp
-import com.appdimens.dynamic.compose.mm
-import com.appdimens.dynamic.compose.cm
+import com.appdimens.dynamic.compose.DimenPhysicalUnits.mm
+import com.appdimens.dynamic.compose.DimenPhysicalUnits.cm
 
 Modifier.width(10f.mm.dp)
 Modifier.height(2.5f.cm.dp)

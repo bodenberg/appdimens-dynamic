@@ -17,8 +17,14 @@
 -optimizationpasses 10
 -allowaccessmodification
 
+# @Composable has BINARY retention, so it lives in RuntimeInvisibleAnnotations, which the default
+# files do not keep. Without it the consumer's compiler does not know that the function is composable
+# and calls it without the Composer: the app builds and then crashes with NoSuchMethodError.
+-keepattributes RuntimeInvisibleAnnotations,RuntimeInvisibleParameterAnnotations
+
 -keep public class com.appdimens.dynamic.code.units.** { public protected *; }
--keep public class com.appdimens.dynamic.compose.units.** { public protected *; }
+# The Compose object is in the parent package (documented import), not in compose.units.
+-keep public class com.appdimens.dynamic.compose.DimenPhysicalUnits { public protected *; }
 
 -keep class kotlin.Metadata { *; }
 
