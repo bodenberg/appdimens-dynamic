@@ -158,6 +158,11 @@ val Number.prsdpPxaPw: Float get() = this.toDynamicPerimeterPx(DpQualifier.SMALL
 @get:Composable
 val Number.prsdpPxiPw: Float get() = this.toDynamicPerimeterPx(DpQualifier.SMALL_WIDTH, Inverter.SW_TO_PW, ignoreMultiWindows = true)
 @get:Composable
+val Number.prsdpPxiaPw: Float get() = this.toDynamicPerimeterPx(DpQualifier.SMALL_WIDTH, Inverter.SW_TO_PW, ignoreMultiWindows = true, applyAspectRatio = true)
+
+/** EN Old name of [prsdpPxiaPw]. PT Nome antigo de [prsdpPxiaPw]. */
+@Deprecated("Renamed to match the other variants", ReplaceWith("prsdpPxiaPw"))
+@get:Composable
 val Number.prsdpPwiaPx: Float get() = this.toDynamicPerimeterPx(DpQualifier.SMALL_WIDTH, Inverter.SW_TO_PW, ignoreMultiWindows = true, applyAspectRatio = true)
 
 /**

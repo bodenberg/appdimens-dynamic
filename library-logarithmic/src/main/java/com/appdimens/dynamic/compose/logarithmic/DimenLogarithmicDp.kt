@@ -158,6 +158,11 @@ val Number.logsdpPxaPw: Float get() = this.toDynamicLogarithmicPx(DpQualifier.SM
 @get:Composable
 val Number.logsdpPxiPw: Float get() = this.toDynamicLogarithmicPx(DpQualifier.SMALL_WIDTH, Inverter.SW_TO_PW, ignoreMultiWindows = true)
 @get:Composable
+val Number.logsdpPxiaPw: Float get() = this.toDynamicLogarithmicPx(DpQualifier.SMALL_WIDTH, Inverter.SW_TO_PW, ignoreMultiWindows = true, applyAspectRatio = true)
+
+/** EN Old name of [logsdpPxiaPw]. PT Nome antigo de [logsdpPxiaPw]. */
+@Deprecated("Renamed to match the other variants", ReplaceWith("logsdpPxiaPw"))
+@get:Composable
 val Number.logsdpPwiaPx: Float get() = this.toDynamicLogarithmicPx(DpQualifier.SMALL_WIDTH, Inverter.SW_TO_PW, ignoreMultiWindows = true, applyAspectRatio = true)
 
 /**

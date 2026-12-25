@@ -159,6 +159,11 @@ val Number.pwsdpPxaPw: Float get() = this.toDynamicPowerPx(DpQualifier.SMALL_WID
 @get:Composable
 val Number.pwsdpPxiPw: Float get() = this.toDynamicPowerPx(DpQualifier.SMALL_WIDTH, Inverter.SW_TO_PW, ignoreMultiWindows = true)
 @get:Composable
+val Number.pwsdpPxiaPw: Float get() = this.toDynamicPowerPx(DpQualifier.SMALL_WIDTH, Inverter.SW_TO_PW, ignoreMultiWindows = true, applyAspectRatio = true)
+
+/** EN Old name of [pwsdpPxiaPw]. PT Nome antigo de [pwsdpPxiaPw]. */
+@Deprecated("Renamed to match the other variants", ReplaceWith("pwsdpPxiaPw"))
+@get:Composable
 val Number.pwsdpPwiaPx: Float get() = this.toDynamicPowerPx(DpQualifier.SMALL_WIDTH, Inverter.SW_TO_PW, ignoreMultiWindows = true, applyAspectRatio = true)
 
 /**

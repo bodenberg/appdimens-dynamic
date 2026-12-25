@@ -345,7 +345,7 @@ The following tables list **every** `Number` extension property in **scaled** mo
 | `sdpPxPw` | `Float` | `val px = 16.sdpPxPw` |
 | `sdpPxaPw` | `Float` | `val px = 16.sdpPxaPw` |
 | `sdpPxiPw` | `Float` | `val px = 16.sdpPxiPw` |
-| `sdpPwiaPx` | `Float` | `val px = 16.sdpPwiaPx` |
+| `sdpPxiaPw` | `Float` | `val px = 16.sdpPxiaPw` (old name: `sdpPwiaPx`, deprecated) |
 | `sdpLw` | `Dp` | `Modifier.padding(16.sdpLw)` |
 | `sdpLwa` | `Dp` | `Modifier.padding(16.sdpLwa)` |
 | `sdpLwi` | `Dp` | `Modifier.padding(16.sdpLwi)` |
