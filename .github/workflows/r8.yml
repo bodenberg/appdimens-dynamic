@@ -75,23 +75,15 @@ jobs:
       - name: Build release + androidTest APKs
         run: ./gradlew :app:assembleRelease :app:assembleReleaseAndroidTest --stacktrace
 
-      # The emulator needs KVM. Some hosted fleets run without it; in that
-      # case the x86_64 image falls back to TCG (-accel off) and never finishes
-      # booting ("adb: device offline" until the timeout). Detect it up front:
-      # with KVM the tests run (generous boot timeout for slow fleets); without
-      # it the step is skipped with a warning — the release-build job already
-      # guards the minified API surface via the R8 usage/shrink check.
-      - name: Detect KVM support
-        id: kvm
+      # GitHub's runners have KVM, but only root may use it until this rule is added. Without the
+      # rule this job skipped every test and still finished green.
+      - name: Enable KVM
         run: |
-          if [ -e /dev/kvm ] && [ -r /dev/kvm ] && [ -w /dev/kvm ]; then
-            echo "available=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "available=false" >> "$GITHUB_OUTPUT"
-          fi
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
 
       - name: Run instrumented tests on the minified release APK
-        if: steps.kvm.outputs.available == 'true'
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -100,7 +92,3 @@ jobs:
           disable-animations: true
           boot-timeout: 1200000
           script: ./gradlew :app:connectedReleaseAndroidTest --stacktrace
-
-      - name: Skip instrumented tests (no KVM on runner)
-        if: steps.kvm.outputs.available != 'true'
-        run: echo "::warning::KVM unavailable on this runner; instrumented tests were skipped. The R8 shrink check still validates the minified API surface."
