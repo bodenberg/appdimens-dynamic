@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dat
 ### Added
 
 - **`appdimens-dynamic-custom`**: your own scaling strategies, written in Kotlin, as a text formula or as JSON shared with the other AppDimens platforms. Needs the core of the same version. See [DOCUMENTATION/custom.md](DOCUMENTATION/custom.md).
+- Guide for Fire TV and Fire tablets: [DOCUMENTATION/FIRE-OS.md](DOCUMENTATION/FIRE-OS.md).
 - `sdpPxiaPw` and its equivalent in every strategy (`asdpPxiaPw`, `psdpPxiaPw`, …), named like the other `Px…Pw` variants.
 
 ### Deprecated

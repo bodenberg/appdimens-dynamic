@@ -55,6 +55,8 @@ For **cache, bypass, and performance**, see also [library/PERFORMANCE.md](../lib
 | Physical units (mm, cm, in) | `appdimens-dynamic-units` | [physical-units.md](physical-units.md) |
 | **Custom (your own strategies: one-line code formulas, text formulas, DSL, JSON, presets)** | `appdimens-dynamic-custom` | [custom.md](custom.md) · [full guide](custom/README.md) |
 
+**Fire TV and Fire tablets:** [FIRE-OS.md](FIRE-OS.md).
+
 ### Quick links
 
 - [PRD.md](PRD.md) · [PDR.md](PDR.md)
