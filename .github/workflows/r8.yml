@@ -73,7 +73,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build release + androidTest APKs
-        run: ./gradlew :app:assembleRelease :app:assembleReleaseAndroidTest --stacktrace
+        run: ./gradlew :app:assembleRelease :app:assembleReleaseAndroidTest -Pappdimens.instrumentedTests --stacktrace
 
       # GitHub's runners have KVM, but only root may use it until this rule is added. Without the
       # rule this job skipped every test and still finished green.
@@ -91,4 +91,14 @@ jobs:
           arch: x86_64
           disable-animations: true
           boot-timeout: 1200000
-          script: ./gradlew :app:connectedReleaseAndroidTest --stacktrace
+          script: ./gradlew :app:connectedReleaseAndroidTest -Pappdimens.instrumentedTests --stacktrace
+
+      - name: Upload the test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: instrumented-test-report
+          path: |
+            app/build/reports/androidTests/connected
+            app/build/outputs/androidTest-results/connected
+          if-no-files-found: ignore
