@@ -20,8 +20,9 @@ class HangGuard(private val seconds: Long = 120) : TestRule {
             override fun evaluate() = try {
                 limited.evaluate()
             } catch (e: TestTimedOutException) {
-                val main = Throwable("Main thread").apply { stackTrace = Looper.getMainLooper().thread.stackTrace }
-                e.addSuppressed(main)
+                // As a message, because the Gradle report leaves out the frames of a suppressed exception.
+                val main = Looper.getMainLooper().thread.stackTrace.joinToString("\n    ")
+                e.addSuppressed(Throwable("Main thread:\n    $main"))
                 throw e
             }
         }
