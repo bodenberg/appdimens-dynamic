@@ -2,8 +2,8 @@
  * @author Bodenberg
  * GIT: https://github.com/bodenberg/appdimens-sdps.git
  *
- * EN Java ExampleActivity — Core SDP + DimenSsp (§2b) + DimenScaled + DimenResize (§6, twin of Compose §5) + physical units + XML note.
- * PT Java — SDP + DimenSsp (§2b) + DimenScaled + DimenResize (§6, equivalente ao Compose §5) + unidades físicas + nota XML.
+ * EN Java ExampleActivity — Core SDP + DimenSsp (§2b) + DimenScaled + DimenResize (§6, twin of Compose §5) + physical units + every strategy + custom.
+ * PT Java — SDP + DimenSsp (§2b) + DimenScaled + DimenResize (§6, equivalente ao Compose §5) + unidades físicas + todas as estratégias + custom.
  */
 package com.example.app.java;
 
@@ -11,6 +11,8 @@ import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.TextPaint;
 import android.util.Log;
+import android.util.TypedValue;
+import android.view.ViewGroup;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -19,6 +21,19 @@ import com.appdimens.dynamic.code.DimenSdp;
 import com.appdimens.dynamic.code.DimenScaled;
 import com.appdimens.dynamic.code.DimenSsp;
 import com.appdimens.dynamic.code.resize.DimenResize;
+import com.appdimens.dynamic.code.percent.DimenPercentDp;
+import com.appdimens.dynamic.code.power.DimenPowerDp;
+import com.appdimens.dynamic.code.auto.DimenAutoDp;
+import com.appdimens.dynamic.code.logarithmic.DimenLogarithmicDp;
+import com.appdimens.dynamic.code.fluid.DimenFluidDp;
+import com.appdimens.dynamic.code.interpolated.DimenInterpolatedDp;
+import com.appdimens.dynamic.code.diagonal.DimenDiagonalDp;
+import com.appdimens.dynamic.code.perimeter.DimenPerimeterDp;
+import com.appdimens.dynamic.code.fit.DimenFitDp;
+import com.appdimens.dynamic.code.fill.DimenFillDp;
+import com.appdimens.dynamic.code.density.DimenDensityDp;
+import com.appdimens.dynamic.code.custom.DimenCustom;
+import com.appdimens.dynamic.custom.ScalingStrategy;
 import com.appdimens.dynamic.core.AutoResizePercentBasis;
 import com.appdimens.dynamic.core.ResizeBound;
 import com.appdimens.dynamic.core.ResizeRangePx;
@@ -55,6 +70,18 @@ public class ExampleActivity extends AppCompatActivity {
         binding = ActivitySdpBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        // EN The View itself uses the calculated px values.
+        // PT A própria View usa os valores calculados em px.
+        int padding = (int) DimenSdp.sdp(this, 16);
+        binding.content.setPadding(padding, padding, padding, padding);
+        binding.title.setText("AppDimens · Views (Java)");
+        binding.title.setTextSize(TypedValue.COMPLEX_UNIT_PX, DimenSsp.ssp(this, 20));
+        binding.results.setTextSize(TypedValue.COMPLEX_UNIT_PX, DimenSsp.ssp(this, 12));
+        ViewGroup.LayoutParams box = binding.sampleBox.getLayoutParams();
+        box.width = (int) DimenSdp.sdp(this, 96);
+        box.height = (int) DimenSdp.sdp(this, 48);
+        binding.sampleBox.setLayoutParams(box);
+
         // ╔══════════════════════════════════════════════════════════════╗
         // ║ 1. CORE FUNCTIONS — getDimensionInPx / getResourceId       ║
         // ╚══════════════════════════════════════════════════════════════╝
@@ -64,7 +91,7 @@ public class ExampleActivity extends AppCompatActivity {
         float sdp25px = DimenSdp.getDimensionInPx(this, DpQualifier.SMALL_WIDTH, 25);
         float hdp25px = DimenSdp.getDimensionInPx(this, DpQualifier.HEIGHT, 25);
         float wdp25px = DimenSdp.getDimensionInPx(this, DpQualifier.WIDTH, 25);
-        Log.d(TAG, "1. Core — 25.sdp=" + sdp25px + "px, 25.hdp=" + hdp25px + "px, 25.wdp=" + wdp25px + "px");
+        show("1. Core — 25.sdp=" + sdp25px + "px, 25.hdp=" + hdp25px + "px, 25.wdp=" + wdp25px + "px");
 
         // ╔══════════════════════════════════════════════════════════════╗
         // ║ 2. SHORTCUT FUNCTIONS — sdp / hdp / wdp                    ║
@@ -75,7 +102,7 @@ public class ExampleActivity extends AppCompatActivity {
         float sdp16 = DimenSdp.sdp(this, 16);   // EN Smallest Width based / PT Baseado na menor largura
         float hdp32 = DimenSdp.hdp(this, 32);   // EN Height based / PT Baseado na altura
         float wdp100 = DimenSdp.wdp(this, 100); // EN Width based / PT Baseado na largura
-        Log.d(TAG, "2. Shortcuts — sdp(16)=" + sdp16 + "px, hdp(32)=" + hdp32 + "px, wdp(100)=" + wdp100 + "px");
+        show("2. Shortcuts — sdp(16)=" + sdp16 + "px, hdp(32)=" + hdp32 + "px, wdp(100)=" + wdp100 + "px");
 
         // ╔══════════════════════════════════════════════════════════════╗
         // ║ 2b. SCALABLE SP — DimenSsp (Compose: .ssp / .hsp / .wsp)   ║
@@ -86,7 +113,7 @@ public class ExampleActivity extends AppCompatActivity {
         float ssp16px = DimenSsp.ssp(this, 16);
         float hsp20px = DimenSsp.hsp(this, 20);
         float wsp18px = DimenSsp.wsp(this, 18);
-        Log.d(TAG, "2b. SSp — ssp(16)=" + ssp16px + "px, hsp(20)=" + hsp20px + "px, wsp(18)=" + wsp18px + "px");
+        show("2b. SSp — ssp(16)=" + ssp16px + "px, hsp(20)=" + hsp20px + "px, wsp(18)=" + wsp18px + "px");
 
         // ╔══════════════════════════════════════════════════════════════╗
         // ║ 3. INVERTER SHORTCUTS — sdpPh / sdpLw / hdpLw / wdpLh     ║
@@ -98,22 +125,22 @@ public class ExampleActivity extends AppCompatActivity {
         // EN sdpPh: Smallest Width by default, but in Portrait → Height (hDP)
         // PT sdpPh: Menor largura por padrão, mas em Retrato → Altura (hDP)
         float sdpPh30 = DimenSdp.sdpPh(this, 30);
-        Log.d(TAG, "3. Inverter — sdpPh(30)=" + sdpPh30 + "px");
+        show("3. Inverter — sdpPh(30)=" + sdpPh30 + "px");
 
         // EN sdpLw: Smallest Width by default, but in Landscape → Width (wDP)
         // PT sdpLw: Menor largura por padrão, mas em Paisagem → Largura (wDP)
         float sdpLw30 = DimenSdp.sdpLw(this, 30);
-        Log.d(TAG, "3. Inverter — sdpLw(30)=" + sdpLw30 + "px");
+        show("3. Inverter — sdpLw(30)=" + sdpLw30 + "px");
 
         // EN hdpLw: Height by default, but in Landscape → Width (wDP)
         // PT hdpLw: Altura por padrão, mas em Paisagem → Largura (wDP)
         float hdpLw50 = DimenSdp.hdpLw(this, 50);
-        Log.d(TAG, "3. Inverter — hdpLw(50)=" + hdpLw50 + "px");
+        show("3. Inverter — hdpLw(50)=" + hdpLw50 + "px");
 
         // EN wdpLh: Width by default, but in Landscape → Height (hDP)
         // PT wdpLh: Largura por padrão, mas em Paisagem → Altura (hDP)
         float wdpLh50 = DimenSdp.wdpLh(this, 50);
-        Log.d(TAG, "3. Inverter — wdpLh(50)=" + wdpLh50 + "px");
+        show("3. Inverter — wdpLh(50)=" + wdpLh50 + "px");
 
         // ╔══════════════════════════════════════════════════════════════╗
         // ║ 4. FACILITATORS — sdpRotate / sdpMode / sdpQualifier       ║
@@ -124,33 +151,33 @@ public class ExampleActivity extends AppCompatActivity {
         // EN Example: 30.sdp normally, but 45.sdp (via SW) when LANDSCAPE.
         // PT Exemplo: 30.sdp normalmente, mas 45.sdp (via SW) quando PAISAGEM.
         float rotateVal = DimenSdp.sdpRotate(this, 30, 45);
-        Log.d(TAG, "4. Rotate — sdpRotate(30, 45)=" + rotateVal + "px");
+        show("4. Rotate — sdpRotate(30, 45)=" + rotateVal + "px");
 
         // EN sdpRotate with custom qualifier and orientation:
         // PT sdpRotate com qualificador e orientação customizados:
         // EN 60.sdp default, 40 resolved as HEIGHT in PORTRAIT.
         // PT 60.sdp padrão, 40 resolvido como ALTURA em RETRATO.
         float rotateCustom = DimenSdp.sdpRotate(this, 60, 40, DpQualifier.HEIGHT, Orientation.PORTRAIT);
-        Log.d(TAG, "4. Rotate Custom — sdpRotate(60, 40, HEIGHT, PORTRAIT)=" + rotateCustom + "px");
+        show("4. Rotate Custom — sdpRotate(60, 40, HEIGHT, PORTRAIT)=" + rotateCustom + "px");
 
         // EN sdpMode: Use a different value based on UiModeType (TV, Car, Watch, etc.)
         // PT sdpMode: Usa um valor diferente baseado no UiModeType (TV, Carro, Relógio, etc.)
         float modeVal = DimenSdp.sdpMode(this, 30, 200, UiModeType.TELEVISION);
-        Log.d(TAG, "4. Mode — sdpMode(30, 200, TV)=" + modeVal + "px (30 default, 200 on TV)");
+        show("4. Mode — sdpMode(30, 200, TV)=" + modeVal + "px (30 default, 200 on TV)");
 
         // EN sdpQualifier: Use a different value when a screen metric meets a threshold.
         // PT sdpQualifier: Usa um valor diferente quando uma métrica da tela atinge um limite.
         // EN 30.sdp default, but 80.sdp when smallestScreenWidthDp >= 600
         // PT 30.sdp padrão, mas 80.sdp quando smallestScreenWidthDp >= 600
         float qualifierVal = DimenSdp.sdpQualifier(this, 30, 80, DpQualifier.SMALL_WIDTH, 600);
-        Log.d(TAG, "4. Qualifier — sdpQualifier(30, 80, SW, 600)=" + qualifierVal + "px");
+        show("4. Qualifier — sdpQualifier(30, 80, SW, 600)=" + qualifierVal + "px");
 
         // EN sdpScreen: Combined UiModeType + DpQualifier condition.
         // PT sdpScreen: Condição combinada UiModeType + DpQualifier.
         // EN 30.sdp default, but 150.sdp on TV with sw >= 600
         // PT 30.sdp padrão, mas 150.sdp na TV com sw >= 600
         float screenVal = DimenSdp.sdpScreen(this, 30, 150, UiModeType.TELEVISION, DpQualifier.SMALL_WIDTH, 600);
-        Log.d(TAG, "4. Screen — sdpScreen(30, 150, TV, SW, 600)=" + screenVal + "px");
+        show("4. Screen — sdpScreen(30, 150, TV, SW, 600)=" + screenVal + "px");
 
         // ╔══════════════════════════════════════════════════════════════╗
         // ║ 5. DimenScaled BUILDER — Complex Conditional Chains        ║
@@ -180,7 +207,7 @@ public class ExampleActivity extends AppCompatActivity {
         float scaledSdp = scaled.sdp(this);     // EN Resolves using smallest width / PT Resolve usando menor largura
         float scaledHdp = scaled.hdp(this);     // EN Resolves using height / PT Resolve usando altura
         float scaledWdp = scaled.wdp(this);     // EN Resolves using width / PT Resolve usando largura
-        Log.d(TAG, "5. DimenScaled — sdp=" + scaledSdp + "px, hdp=" + scaledHdp + "px, wdp=" + scaledWdp + "px");
+        show("5. DimenScaled — sdp=" + scaledSdp + "px, hdp=" + scaledHdp + "px, wdp=" + scaledWdp + "px");
 
         // ╔══════════════════════════════════════════════════════════════╗
         // ║ 6. AUTO-RESIZE (code) — DimenResize (Compose §5 equivalent)  ║
@@ -198,7 +225,7 @@ public class ExampleActivity extends AppCompatActivity {
             new ResizeBound.FixedDp(4f)
         );
         float iconSidePx = DimenResize.fittingPx(squareRange, candidatePx -> candidatePx <= containerPx);
-        Log.d(TAG, "6. Resize dp range — largest square side px=" + iconSidePx + " (limit " + containerPx + "px)");
+        show("6. Resize dp range — largest square side px=" + iconSidePx + " (limit " + containerPx + "px)");
 
         ResizeRangePx textRange = DimenResize.rangePx(
             this,
@@ -208,7 +235,7 @@ public class ExampleActivity extends AppCompatActivity {
         );
         final float mockMaxTextWidthPx = 280f;
         float textSizePx = DimenResize.fittingPx(textRange, candidate -> candidate <= mockMaxTextWidthPx);
-        Log.d(TAG, "6. Resize sp range — candidate text px=" + textSizePx + " (mock width " + mockMaxTextWidthPx + "px)");
+        show("6. Resize sp range — candidate text px=" + textSizePx + " (mock width " + mockMaxTextWidthPx + "px)");
 
         ResizeRangePx mixedRange = DimenResize.rangePx(
             this,
@@ -217,7 +244,7 @@ public class ExampleActivity extends AppCompatActivity {
             new ResizeBound.FixedDp(4f)
         );
         float mixedPx = DimenResize.fittingPx(mixedRange, candidate -> candidate <= containerPx);
-        Log.d(TAG, "6. Resize mixed — max %sw… picked px=" + mixedPx);
+        show("6. Resize mixed — max %sw… picked px=" + mixedPx);
 
         float boxWpx = 360f * density;
         float boxHpx = 240f * density;
@@ -240,12 +267,12 @@ public class ExampleActivity extends AppCompatActivity {
         float barPx = DimenResize.fittingInnerWidthPx(
             pctBarRange, boxWpx, boxHpx, padPx, padPx, padPx, padPx
         );
-        Log.d(TAG, "6. Resize % of inner width — bar px=" + barPx + " (innerW=" + innerW + "px)");
+        show("6. Resize % of inner width — bar px=" + barPx + " (innerW=" + innerW + "px)");
 
         float slotSquarePx = DimenResize.fittingInnerSquareSidePx(
             squareRange, boxWpx, boxHpx, padPx, padPx, padPx, padPx
         );
-        Log.d(TAG, "6. Resize square in padded box — side px=" + slotSquarePx);
+        show("6. Resize square in padded box — side px=" + slotSquarePx);
 
         TextPaint titlePaint = new TextPaint();
         titlePaint.setAntiAlias(true);
@@ -265,7 +292,7 @@ public class ExampleActivity extends AppCompatActivity {
             android.text.Layout.Alignment.ALIGN_NORMAL,
             true
         );
-        Log.d(TAG, "6. Resize text (StaticLayout) — title px=" + titlePx);
+        show("6. Resize text (StaticLayout) — title px=" + titlePx);
 
         float titlePercentPx = DimenResize.fittingTextSpPercentPx(
             this,
@@ -283,7 +310,7 @@ public class ExampleActivity extends AppCompatActivity {
             android.text.Layout.Alignment.ALIGN_NORMAL,
             true
         );
-        Log.d(TAG, "6. Resize text % of min inner side — px=" + titlePercentPx);
+        show("6. Resize text % of min inner side — px=" + titlePercentPx);
 
         // ╔══════════════════════════════════════════════════════════════╗
         // ║ 7. PHYSICAL UNITS — DimenPhysicalUnits                     ║
@@ -294,21 +321,39 @@ public class ExampleActivity extends AppCompatActivity {
         float dpFromCm = DimenPhysicalUnits.toDpFromCm(2.5f, getResources());
         float dpFromMm = DimenPhysicalUnits.toDpFromMm(25f, getResources());
         float dpFromIn = DimenPhysicalUnits.toDpFromInch(1f, getResources());
-        Log.d(TAG, "7. Physical — 2.5cm=" + dpFromCm + "dp, 25mm=" + dpFromMm + "dp, 1in=" + dpFromIn + "dp");
+        show("7. Physical — 2.5cm=" + dpFromCm + "dp, 25mm=" + dpFromMm + "dp, 1in=" + dpFromIn + "dp");
 
         // ╔══════════════════════════════════════════════════════════════╗
-        // ║ 8. XML RESOURCE USAGE — Using dimens directly in XML       ║
+        // ║ 8. EVERY STRATEGY — the same 48 in each module             ║
         // ╚══════════════════════════════════════════════════════════════╝
 
-        // EN In XML layouts, you can use dimension resources directly:
-        // PT Em layouts XML, você pode usar recursos de dimensão diretamente:
-        //
-        // android:layout_width="@dimen/_50sdp"   ← Smallest Width based
-        // android:layout_height="@dimen/_50hdp"   ← Height based
-        // android:padding="@dimen/_16wdp"         ← Width based
-        // android:textSize="@dimen/_14ssp"        ← Scalable SP (font)
-        //
-        // EN See activity_sdp.xml for a complete XML example.
-        // PT Veja activity_sdp.xml para um exemplo completo em XML.
+        show("8. Scaled — 48 → " + DimenSdp.sdp(this, 48) + "px");
+        show("8. Percent — 48 → " + DimenPercentDp.psdp(this, 48) + "px");
+        show("8. Power — 48 → " + DimenPowerDp.pwsdp(this, 48) + "px");
+        show("8. Auto — 48 → " + DimenAutoDp.asdp(this, 48) + "px");
+        show("8. Logarithmic — 48 → " + DimenLogarithmicDp.logsdp(this, 48) + "px");
+        show("8. Fluid — 48 → " + DimenFluidDp.fsdp(this, 48) + "px");
+        show("8. Interpolated — 48 → " + DimenInterpolatedDp.isdp(this, 48) + "px");
+        show("8. Diagonal — 48 → " + DimenDiagonalDp.dgsdp(this, 48) + "px");
+        show("8. Perimeter — 48 → " + DimenPerimeterDp.prsdp(this, 48) + "px");
+        show("8. Fit — 48 → " + DimenFitDp.ftsdp(this, 48) + "px");
+        show("8. Fill — 48 → " + DimenFillDp.flsdp(this, 48) + "px");
+        show("8. Density — 48 → " + DimenDensityDp.dsdp(this, 48) + "px");
+
+        // ╔══════════════════════════════════════════════════════════════╗
+        // ║ 9. CUSTOM STRATEGIES — text formula and JSON               ║
+        // ╚══════════════════════════════════════════════════════════════╝
+
+        ScalingStrategy formula = DimenCustom.formula("base * pow(sw / 360, 0.8)");
+        show("9. Custom formula — " + DimenCustom.cdp(this, 48f, formula) + "px");
+        // EN Registered from assets/appdimens-strategies.json in InitializeApplication.
+        // PT Registrada a partir de assets/appdimens-strategies.json em InitializeApplication.
+        ScalingStrategy fromJson = DimenCustom.strategy("sampleBrand");
+        show("9. Custom JSON — " + DimenCustom.cdp(this, 48f, fromJson) + "px");
+    }
+
+    private void show(String line) {
+        Log.d(TAG, line);
+        binding.results.append(line + "\n\n");
     }
 }

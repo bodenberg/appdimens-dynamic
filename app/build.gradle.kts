@@ -65,6 +65,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            if (providers.gradleProperty("appdimens.instrumentedTests").isPresent) {
+                proguardFile("proguard-instrumented.pro")
+            }
             signingConfig = signingConfigs.getByName("sample")
         }
         debug {

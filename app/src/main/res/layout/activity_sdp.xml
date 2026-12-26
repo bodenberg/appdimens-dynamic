@@ -1,6 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Sizes come from code (DimenSdp / DimenSsp): this library calculates them, it ships no @dimen resources. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#F8F9FA"
     android:fillViewport="true"
-    android:background="#F8F9FA"/>
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#1A237E"
+            android:textStyle="bold" />
+
+        <View
+            android:id="@+id/sampleBox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="#42A5F5" />
+
+        <TextView
+            android:id="@+id/results"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#212121"
+            android:textIsSelectable="true" />
+    </LinearLayout>
+</ScrollView>

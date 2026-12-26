@@ -2,4 +2,7 @@
 <resources>
 
     <style name="Theme" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- AppCompatActivity needs an AppCompat theme -->
+    <style name="Theme.Views" parent="Theme.AppCompat.Light.NoActionBar" />
 </resources>

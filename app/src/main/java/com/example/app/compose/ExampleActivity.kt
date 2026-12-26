@@ -37,6 +37,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -100,7 +101,7 @@ class ExampleActivity : ComponentActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SdpDemoScreen() {
-    var calcStrategy by remember { mutableStateOf(DemoCalcStrategy.Scaled) }
+    var calcStrategy by rememberSaveable { mutableStateOf(DemoCalcStrategy.Scaled) }
     var calcMenuExpanded by remember { mutableStateOf(false) }
     MaterialTheme(colorScheme = lightColorScheme()) {
         CompositionLocalProvider(LocalDemoCalcStrategy provides calcStrategy) {
@@ -112,6 +113,7 @@ fun SdpDemoScreen() {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
+                        .safeDrawingPadding()
                         .verticalScroll(rememberScrollState())
                         .padding(16.demoSwDp),
                     verticalArrangement = Arrangement.spacedBy(20.demoSwDp),
@@ -395,7 +397,31 @@ fun SdpDemoScreen() {
 
                     AutoResizeExamplesCard()
 
+                    SectionTitle("6. Custom strategies")
+
                     CustomStrategyExampleCard()
+
+                    CustomJsonExampleCard()
+
+                    SectionTitle("7. Every strategy side by side")
+
+                    StrategyComparisonCard()
+
+                    SectionTitle("8. Physical units")
+
+                    PhysicalUnitsCard()
+
+                    SectionTitle("9. Text and system font size")
+
+                    FontScaleCard()
+
+                    SectionTitle("10. Window and orientation")
+
+                    WindowCard()
+
+                    SectionTitle("11. View system (Kotlin and Java)")
+
+                    ViewSystemCard()
                 }
             }
         }
