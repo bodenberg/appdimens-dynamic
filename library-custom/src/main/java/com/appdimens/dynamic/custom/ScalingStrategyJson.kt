@@ -372,6 +372,7 @@ object ScalingStrategyJson {
  */
 internal class MiniJson(private val src: String) {
     private var i = 0
+    private var depth = 0
 
     fun parse(): Any? {
         val v = value()
@@ -384,8 +385,11 @@ internal class MiniJson(private val src: String) {
         ws()
         if (i >= src.length) fail("Unexpected end of JSON")
         return when (val c = src[i]) {
-            '{' -> obj()
-            '[' -> arr()
+            '{', '[' -> {
+                // EN Remote JSON must not overflow the stack. PT JSON remoto não pode estourar a pilha.
+                if (++depth > MAX_DEPTH) fail("Nested more than $MAX_DEPTH levels")
+                (if (c == '{') obj() else arr()).also { depth-- }
+            }
             '"' -> str()
             't' -> lit("true", true)
             'f' -> lit("false", false)
@@ -485,4 +489,8 @@ internal class MiniJson(private val src: String) {
     }
 
     private fun fail(msg: String): Nothing = throw IllegalArgumentException("Invalid JSON at $i: $msg")
+
+    private companion object {
+        const val MAX_DEPTH = 64
+    }
 }
