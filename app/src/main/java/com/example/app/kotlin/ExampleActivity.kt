@@ -11,10 +11,24 @@ import android.graphics.Typeface
 import android.os.Bundle
 import android.text.TextPaint
 import android.util.Log
+import android.util.TypedValue
 import androidx.appcompat.app.AppCompatActivity
 import com.appdimens.dynamic.code.DimenSdp
 import com.appdimens.dynamic.code.DimenSsp
 import com.appdimens.dynamic.code.scaledDp
+import com.appdimens.dynamic.code.percent.DimenPercentDp
+import com.appdimens.dynamic.code.power.DimenPowerDp
+import com.appdimens.dynamic.code.auto.DimenAutoDp
+import com.appdimens.dynamic.code.logarithmic.DimenLogarithmicDp
+import com.appdimens.dynamic.code.fluid.DimenFluidDp
+import com.appdimens.dynamic.code.interpolated.DimenInterpolatedDp
+import com.appdimens.dynamic.code.diagonal.DimenDiagonalDp
+import com.appdimens.dynamic.code.perimeter.DimenPerimeterDp
+import com.appdimens.dynamic.code.fit.DimenFitDp
+import com.appdimens.dynamic.code.fill.DimenFillDp
+import com.appdimens.dynamic.code.density.DimenDensityDp
+import com.appdimens.dynamic.code.custom.cdp
+import com.appdimens.dynamic.code.custom.explain
 import com.appdimens.dynamic.common.DpQualifier
 import com.appdimens.dynamic.common.Orientation
 import com.appdimens.dynamic.common.UiModeType
@@ -24,6 +38,7 @@ import com.appdimens.dynamic.core.AutoResizePercentBasis
 import com.appdimens.dynamic.core.resizeFixedDp
 import com.appdimens.dynamic.core.resizeFixedSp
 import com.appdimens.dynamic.core.resizePercentSw
+import com.appdimens.dynamic.custom.ScalingStrategies
 import com.example.app.databinding.ActivitySdpBinding
 
 class ExampleActivity : AppCompatActivity() {
@@ -54,6 +69,18 @@ class ExampleActivity : AppCompatActivity() {
         binding = ActivitySdpBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // EN The View itself uses the calculated px values.
+        // PT A própria View usa os valores calculados em px.
+        val padding = DimenSdp.sdp(this, 16).toInt()
+        binding.content.setPadding(padding, padding, padding, padding)
+        binding.title.text = "AppDimens · Views (Kotlin)"
+        binding.title.setTextSize(TypedValue.COMPLEX_UNIT_PX, DimenSsp.ssp(this, 20))
+        binding.results.setTextSize(TypedValue.COMPLEX_UNIT_PX, DimenSsp.ssp(this, 12))
+        binding.sampleBox.layoutParams = binding.sampleBox.layoutParams.apply {
+            width = DimenSdp.sdp(this@ExampleActivity, 96).toInt()
+            height = DimenSdp.sdp(this@ExampleActivity, 48).toInt()
+        }
+
         // ╔══════════════════════════════════════════════════════════════╗
         // ║ 1. CORE FUNCTIONS — getDimensionInPx / getResourceId       ║
         // ╚══════════════════════════════════════════════════════════════╝
@@ -63,7 +90,7 @@ class ExampleActivity : AppCompatActivity() {
         val sdp25px = DimenSdp.getDimensionInPx(this, DpQualifier.SMALL_WIDTH, 25)
         val hdp25px = DimenSdp.getDimensionInPx(this, DpQualifier.HEIGHT, 25)
         val wdp25px = DimenSdp.getDimensionInPx(this, DpQualifier.WIDTH, 25)
-        Log.d(TAG, "1. Core — 25.sdp=${sdp25px}px, 25.hdp=${hdp25px}px, 25.wdp=${wdp25px}px")
+        show("1. Core — 25.sdp=${sdp25px}px, 25.hdp=${hdp25px}px, 25.wdp=${wdp25px}px")
 
         // ╔══════════════════════════════════════════════════════════════╗
         // ║ 2. SHORTCUT FUNCTIONS — sdp / hdp / wdp                    ║
@@ -74,7 +101,7 @@ class ExampleActivity : AppCompatActivity() {
         val sdp16 = DimenSdp.sdp(this, 16)   // EN Smallest Width based / PT Baseado na menor largura
         val hdp32 = DimenSdp.hdp(this, 32)   // EN Height based / PT Baseado na altura
         val wdp100 = DimenSdp.wdp(this, 100) // EN Width based / PT Baseado na largura
-        Log.d(TAG, "2. Shortcuts — sdp(16)=${sdp16}px, hdp(32)=${hdp32}px, wdp(100)=${wdp100}px")
+        show("2. Shortcuts — sdp(16)=${sdp16}px, hdp(32)=${hdp32}px, wdp(100)=${wdp100}px")
 
         // ╔══════════════════════════════════════════════════════════════╗
         // ║ 2b. SCALABLE SP — DimenSsp (Compose: .ssp / .hsp / .wsp)     ║
@@ -85,7 +112,7 @@ class ExampleActivity : AppCompatActivity() {
         val ssp16px = DimenSsp.ssp(this, 16)
         val hsp20px = DimenSsp.hsp(this, 20)
         val wsp18px = DimenSsp.wsp(this, 18)
-        Log.d(TAG, "2b. SSp — ssp(16)=${ssp16px}px, hsp(20)=${hsp20px}px, wsp(18)=${wsp18px}px")
+        show("2b. SSp — ssp(16)=${ssp16px}px, hsp(20)=${hsp20px}px, wsp(18)=${wsp18px}px")
 
         // ╔══════════════════════════════════════════════════════════════╗
         // ║ 3. INVERTER SHORTCUTS — sdpPh / sdpLw / hdpLw / wdpLh     ║
@@ -97,22 +124,22 @@ class ExampleActivity : AppCompatActivity() {
         // EN sdpPh: Smallest Width by default, but in Portrait → Height (hDP)
         // PT sdpPh: Menor largura por padrão, mas em Retrato → Altura (hDP)
         val sdpPh30 = DimenSdp.sdpPh(this, 30)
-        Log.d(TAG, "3. Inverter — sdpPh(30)=${sdpPh30}px")
+        show("3. Inverter — sdpPh(30)=${sdpPh30}px")
 
         // EN sdpLw: Smallest Width by default, but in Landscape → Width (wDP)
         // PT sdpLw: Menor largura por padrão, mas em Paisagem → Largura (wDP)
         val sdpLw30 = DimenSdp.sdpLw(this, 30)
-        Log.d(TAG, "3. Inverter — sdpLw(30)=${sdpLw30}px")
+        show("3. Inverter — sdpLw(30)=${sdpLw30}px")
 
         // EN hdpLw: Height by default, but in Landscape → Width (wDP)
         // PT hdpLw: Altura por padrão, mas em Paisagem → Largura (wDP)
         val hdpLw50 = DimenSdp.hdpLw(this, 50)
-        Log.d(TAG, "3. Inverter — hdpLw(50)=${hdpLw50}px")
+        show("3. Inverter — hdpLw(50)=${hdpLw50}px")
 
         // EN wdpLh: Width by default, but in Landscape → Height (hDP)
         // PT wdpLh: Largura por padrão, mas em Paisagem → Altura (hDP)
         val wdpLh50 = DimenSdp.wdpLh(this, 50)
-        Log.d(TAG, "3. Inverter — wdpLh(50)=${wdpLh50}px")
+        show("3. Inverter — wdpLh(50)=${wdpLh50}px")
 
         // ╔══════════════════════════════════════════════════════════════╗
         // ║ 4. FACILITATORS — sdpRotate / sdpMode / sdpQualifier       ║
@@ -123,33 +150,33 @@ class ExampleActivity : AppCompatActivity() {
         // EN Example: 30.sdp normally, but 45.sdp (via SW) when LANDSCAPE.
         // PT Exemplo: 30.sdp normalmente, mas 45.sdp (via SW) quando PAISAGEM.
         val rotateVal = DimenSdp.sdpRotate(this, 30, 45)
-        Log.d(TAG, "4. Rotate — sdpRotate(30, 45)=${rotateVal}px")
+        show("4. Rotate — sdpRotate(30, 45)=${rotateVal}px")
 
         // EN sdpRotate with custom qualifier and orientation:
         // PT sdpRotate com qualificador e orientação customizados:
         // EN 60.sdp default, 40 resolved as HEIGHT in PORTRAIT.
         // PT 60.sdp padrão, 40 resolvido como ALTURA em RETRATO.
         val rotateCustom = DimenSdp.sdpRotate(this, 60, 40, DpQualifier.HEIGHT, Orientation.PORTRAIT)
-        Log.d(TAG, "4. Rotate Custom — sdpRotate(60, 40, HEIGHT, PORTRAIT)=${rotateCustom}px")
+        show("4. Rotate Custom — sdpRotate(60, 40, HEIGHT, PORTRAIT)=${rotateCustom}px")
 
         // EN sdpMode: Use a different value based on UiModeType (TV, Car, Watch, etc.)
         // PT sdpMode: Usa um valor diferente baseado no UiModeType (TV, Carro, Relógio, etc.)
         val modeVal = DimenSdp.sdpMode(this, 30, 200, UiModeType.TELEVISION)
-        Log.d(TAG, "4. Mode — sdpMode(30, 200, TV)=${modeVal}px (30 default, 200 on TV)")
+        show("4. Mode — sdpMode(30, 200, TV)=${modeVal}px (30 default, 200 on TV)")
 
         // EN sdpQualifier: Use a different value when a screen metric meets a threshold.
         // PT sdpQualifier: Usa um valor diferente quando uma métrica da tela atinge um limite.
         // EN 30.sdp default, but 80.sdp when smallestScreenWidthDp >= 600
         // PT 30.sdp padrão, mas 80.sdp quando smallestScreenWidthDp >= 600
         val qualifierVal = DimenSdp.sdpQualifier(this, 30, 80, DpQualifier.SMALL_WIDTH, 600)
-        Log.d(TAG, "4. Qualifier — sdpQualifier(30, 80, SW, 600)=${qualifierVal}px")
+        show("4. Qualifier — sdpQualifier(30, 80, SW, 600)=${qualifierVal}px")
 
         // EN sdpScreen: Combined UiModeType + DpQualifier condition.
         // PT sdpScreen: Condição combinada UiModeType + DpQualifier.
         // EN 30.sdp default, but 150.sdp on TV with sw >= 600
         // PT 30.sdp padrão, mas 150.sdp na TV com sw >= 600
         val screenVal = DimenSdp.sdpScreen(this, 30, 150, UiModeType.TELEVISION, DpQualifier.SMALL_WIDTH, 600)
-        Log.d(TAG, "4. Screen — sdpScreen(30, 150, TV, SW, 600)=${screenVal}px")
+        show("4. Screen — sdpScreen(30, 150, TV, SW, 600)=${screenVal}px")
 
         // ╔══════════════════════════════════════════════════════════════╗
         // ║ 5. DimenScaled BUILDER — Complex Conditional Chains        ║
@@ -179,7 +206,7 @@ class ExampleActivity : AppCompatActivity() {
         val scaledSdp = scaled.sdp(this)     // EN Resolves using smallest width / PT Resolve usando menor largura
         val scaledHdp = scaled.hdp(this)     // EN Resolves using height / PT Resolve usando altura
         val scaledWdp = scaled.wdp(this)     // EN Resolves using width / PT Resolve usando largura
-        Log.d(TAG, "5. DimenScaled — sdp=${scaledSdp}px, hdp=${scaledHdp}px, wdp=${scaledWdp}px")
+        show("5. DimenScaled — sdp=${scaledSdp}px, hdp=${scaledHdp}px, wdp=${scaledWdp}px")
 
         // EN Alternative: Using Int extension scaledSdp() to start the chain
         // PT Alternativa: Usando a extensão Int scaledSdp() para iniciar a cadeia
@@ -187,7 +214,7 @@ class ExampleActivity : AppCompatActivity() {
             .screen(UiModeType.TELEVISION, 300)
             .screen(DpQualifier.SMALL_WIDTH, 600, 120)
             .sdp(this)
-        Log.d(TAG, "5. DimenScaled Alt — 80.scaledDp()…sdp=${scaledAlt}px")
+        show("5. DimenScaled Alt — 80.scaledDp()…sdp=${scaledAlt}px")
 
         // ╔══════════════════════════════════════════════════════════════╗
         // ║ 6. AUTO-RESIZE (code) — DimenResize (Compose §5 equivalent) ║
@@ -204,7 +231,7 @@ class ExampleActivity : AppCompatActivity() {
             step = resizeFixedDp(4f),
         )
         val iconSidePx = DimenResize.fittingPx(squareRange) { it <= containerPx }
-        Log.d(TAG, "6. Resize dp range — largest square side px=$iconSidePx (limit ${containerPx}px)")
+        show("6. Resize dp range — largest square side px=$iconSidePx (limit ${containerPx}px)")
 
         val textRange = DimenResize.rangePx(
             this,
@@ -216,7 +243,7 @@ class ExampleActivity : AppCompatActivity() {
         val textSizePx = DimenResize.fittingPx(textRange) { candidate ->
             candidate <= mockMaxTextWidthPx
         }
-        Log.d(TAG, "6. Resize sp range — candidate text px=$textSizePx (mock width ${mockMaxTextWidthPx}px)")
+        show("6. Resize sp range — candidate text px=$textSizePx (mock width ${mockMaxTextWidthPx}px)")
 
         val mixedRange = DimenResize.rangePx(
             this,
@@ -225,7 +252,7 @@ class ExampleActivity : AppCompatActivity() {
             step = resizeFixedDp(4f),
         )
         val mixedPx = DimenResize.fittingPx(mixedRange) { it <= containerPx }
-        Log.d(TAG, "6. Resize mixed — max %sw… picked px=$mixedPx")
+        show("6. Resize mixed — max %sw… picked px=$mixedPx")
 
         // EN Inner box + % of inner (Compose autoResize*Percent / padding twin)
         // PT Caixa interna + % da área útil (equivalente ao Compose com padding)
@@ -247,12 +274,12 @@ class ExampleActivity : AppCompatActivity() {
         val barPx = DimenResize.fittingInnerWidthPx(
             pctBarRange, boxWpx, boxHpx, padPx, padPx, padPx, padPx,
         )
-        Log.d(TAG, "6. Resize % of inner width — bar px=$barPx (innerW=${innerW}px)")
+        show("6. Resize % of inner width — bar px=$barPx (innerW=${innerW}px)")
 
         val slotSquarePx = DimenResize.fittingInnerSquareSidePx(
             squareRange, boxWpx, boxHpx, padPx, padPx, padPx, padPx,
         )
-        Log.d(TAG, "6. Resize square in padded box — side px=$slotSquarePx")
+        show("6. Resize square in padded box — side px=$slotSquarePx")
 
         val titlePaint = TextPaint().apply {
             isAntiAlias = true
@@ -269,7 +296,7 @@ class ExampleActivity : AppCompatActivity() {
             step = resizeFixedSp(1f),
             maxLines = 2,
         )
-        Log.d(TAG, "6. Resize text (StaticLayout) — title px=$titlePx")
+        show("6. Resize text (StaticLayout) — title px=$titlePx")
 
         val titlePercentPx = DimenResize.fittingTextSpPercentPx(
             context = this,
@@ -283,7 +310,7 @@ class ExampleActivity : AppCompatActivity() {
             textPaint = titlePaint,
             maxLines = 1,
         )
-        Log.d(TAG, "6. Resize text % of min inner side — px=$titlePercentPx")
+        show("6. Resize text % of min inner side — px=$titlePercentPx")
 
         // ╔══════════════════════════════════════════════════════════════╗
         // ║ 7. PHYSICAL UNITS — DimenPhysicalUnits                     ║
@@ -294,6 +321,41 @@ class ExampleActivity : AppCompatActivity() {
         val dpFromCm = DimenPhysicalUnits.toDpFromCm(2.5f, resources)
         val dpFromMm = DimenPhysicalUnits.toDpFromMm(25f, resources)
         val dpFromIn = DimenPhysicalUnits.toDpFromInch(1f, resources)
-        Log.d(TAG, "7. Physical — 2.5cm=${dpFromCm}dp, 25mm=${dpFromMm}dp, 1in=${dpFromIn}dp")
+        show("7. Physical — 2.5cm=${dpFromCm}dp, 25mm=${dpFromMm}dp, 1in=${dpFromIn}dp")
+
+        // ╔══════════════════════════════════════════════════════════════╗
+        // ║ 8. EVERY STRATEGY — the same 48 in each module             ║
+        // ╚══════════════════════════════════════════════════════════════╝
+
+        val everyStrategy = listOf(
+            "Scaled" to DimenSdp.sdp(this, 48),
+            "Percent" to DimenPercentDp.psdp(this, 48),
+            "Power" to DimenPowerDp.pwsdp(this, 48),
+            "Auto" to DimenAutoDp.asdp(this, 48),
+            "Logarithmic" to DimenLogarithmicDp.logsdp(this, 48),
+            "Fluid" to DimenFluidDp.fsdp(this, 48),
+            "Interpolated" to DimenInterpolatedDp.isdp(this, 48),
+            "Diagonal" to DimenDiagonalDp.dgsdp(this, 48),
+            "Perimeter" to DimenPerimeterDp.prsdp(this, 48),
+            "Fit" to DimenFitDp.ftsdp(this, 48),
+            "Fill" to DimenFillDp.flsdp(this, 48),
+            "Density" to DimenDensityDp.dsdp(this, 48),
+        )
+        everyStrategy.forEach { (name, px) -> show("8. $name — 48 → ${px}px") }
+
+        // ╔══════════════════════════════════════════════════════════════╗
+        // ║ 9. CUSTOM STRATEGIES — text formula and JSON               ║
+        // ╚══════════════════════════════════════════════════════════════╝
+
+        show("9. Custom formula — ${48.cdp(this, "base * pow(sw / 360, 0.8)")}px")
+        // EN Registered from assets/appdimens-strategies.json in InitializeApplication.
+        // PT Registrada a partir de assets/appdimens-strategies.json em InitializeApplication.
+        val fromJson = ScalingStrategies.getOrThrow("sampleBrand")
+        show("9. Custom JSON — ${48.cdp(this, fromJson)}px · ${fromJson.explain(this)}")
+    }
+
+    private fun show(line: String) {
+        Log.d(TAG, line)
+        binding.results.append(line + "\n\n")
     }
 }

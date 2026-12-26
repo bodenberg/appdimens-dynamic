@@ -427,7 +427,11 @@ Other strategies (**percent**, **power**, **fluid**, **auto**, **diagonal**, **f
 | [DOCUMENTATION/index.md](DOCUMENTATION/index.md) | Markdown API index (KDoc export) |
 | [appdimens3.web.app](https://appdimens3.web.app/) | Searchable KDoc |
 
-**Example app:** `app/.../compose/ExampleActivity.kt` (includes auto-resize demos) · `app/.../compose/CustomStrategyDemo.kt` (custom strategies).
+**Example app:** the [`app`](app) module shows every feature on one screen: the 12 scaling strategies, auto-resize, custom strategies in code and in JSON, physical units, text with the system font size, and window and orientation changes. Run it with `./gradlew :app:installDebug`.
+
+- Compose: `app/.../compose/ExampleActivity.kt`, `CustomStrategyDemo.kt` and `FeatureCards.kt`
+- Views: `app/.../kotlin/ExampleActivity.kt` and `app/.../java/ExampleActivity.java`, opened from the last section
+- Shared JSON strategies: `app/src/main/assets/appdimens-strategies.json`
 
 ---
 
