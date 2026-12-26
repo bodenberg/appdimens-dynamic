@@ -5,6 +5,7 @@
 package com.example.app.compose
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -76,7 +78,12 @@ fun CustomStrategyExampleCard() {
         ) {
             Text("Custom strategies (cdp / csp)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
             Text(DemoBrand.explainCurrent(), fontSize = 11.csp(DemoBrand), color = Color(0xFF6A1B9A))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            // EN Seven boxes do not fit on a phone, so the row scrolls. PT Sete caixas não cabem no celular; a linha rola.
+            Row(
+                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 DemoBox("demoBrand", 48.cdp(DemoBrand))
                 DemoBox("tabletFriendly", 48.cdp(CustomPresets.TABLET_FRIENDLY))
                 DemoBox("gameHud", 48.cdp(CustomPresets.GAME_HUD))
