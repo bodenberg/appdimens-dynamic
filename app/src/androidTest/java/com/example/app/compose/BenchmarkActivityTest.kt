@@ -2,6 +2,7 @@ package com.example.app.compose
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import com.example.app.HangGuard
 import org.junit.Rule
 import org.junit.Test
 
@@ -11,7 +12,10 @@ import org.junit.Test
  */
 class BenchmarkActivityTest {
 
-    @get:Rule
+    @get:Rule(order = 0)
+    val hangGuard = HangGuard()
+
+    @get:Rule(order = 1)
     val composeTestRule = createAndroidComposeRule<BenchmarkActivity>()
 
     @Test

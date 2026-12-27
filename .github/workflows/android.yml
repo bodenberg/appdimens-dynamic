@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
 
@@ -18,13 +22,14 @@ jobs:
     timeout-minutes: 45
 
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@v7
     - name: set up JDK 17
-      uses: actions/setup-java@v5
+      uses: actions/setup-java@v6
       with:
         java-version: '17'
         distribution: 'temurin'
-        cache: gradle
+    # One cache per job. With a shared key, the first job to finish decided what every other one had to download.
+    - uses: gradle/actions/setup-gradle@v5
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew

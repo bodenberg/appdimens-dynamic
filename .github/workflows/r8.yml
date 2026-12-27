@@ -14,20 +14,27 @@ env:
   # Keep in sync with gradle.properties — GRADLE_OPTS overrides it.
   GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx8g"
 
+concurrency:
+  group: r8-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   release-build:
     name: Release + R8 full mode + shrink check
     runs-on: ubuntu-latest
+    timeout-minutes: 45
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           java-version: '17'
           distribution: 'temurin'
-          cache: gradle
+
+      # One cache per job. With a shared key, the first job to finish decided what every other one had to download.
+      - uses: gradle/actions/setup-gradle@v5
 
       - name: Grant execute permission
         run: chmod +x gradlew
@@ -47,7 +54,7 @@ jobs:
 
       - name: Upload mapping (debugging consumers)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: r8-mapping-release
           path: |
@@ -60,14 +67,16 @@ jobs:
     timeout-minutes: 60
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           java-version: '17'
           distribution: 'temurin'
-          cache: gradle
+
+      # One cache per job. With a shared key, the first job to finish decided what every other one had to download.
+      - uses: gradle/actions/setup-gradle@v5
 
       - name: Grant execute permission
         run: chmod +x gradlew
@@ -90,12 +99,17 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
-          boot-timeout: 1200000
-          script: ./gradlew :app:connectedReleaseAndroidTest -Pappdimens.instrumentedTests --stacktrace
+          emulator-boot-timeout: 1200
+          cores: 4
+          ram-size: 4096M
+          # A dialog such as "System UI isn't responding" takes the focus away from the screen under test.
+          script: |
+            adb shell settings put global hide_error_dialogs 1
+            ./gradlew :app:connectedReleaseAndroidTest -Pappdimens.instrumentedTests --stacktrace || { adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp"; exit 1; }
 
       - name: Upload the test report
-        if: failure()
-        uses: actions/upload-artifact@v4
+        if: failure() || cancelled()
+        uses: actions/upload-artifact@v7
         with:
           name: instrumented-test-report
           path: |
