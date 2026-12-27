@@ -247,6 +247,22 @@ class ScalingExpression private constructor(val source: String, private val root
 
     private class Parser(private val src: String, private val allowed: Set<String>) {
         private var i = 0
+        private var nesting = 0
+        private var operators = 0
+
+        /** EN Bounds the recursion: a formula from remote JSON must not overflow the stack. PT Limita a recursão. */
+        private inline fun nested(body: () -> Node): Node {
+            if (++nesting > MAX_NESTING) fail("nested more than $MAX_NESTING levels")
+            val n = body()
+            nesting--
+            return n
+        }
+
+        /** EN Each operator adds one level to the evaluation of the tree. PT Cada operador soma um nível na avaliação. */
+        private fun binary(op: String, a: Node, b: Node): Node {
+            if (++operators > MAX_OPERATORS) fail("more than $MAX_OPERATORS operators")
+            return Binary(op, a, b)
+        }
 
         fun parseAll(): Node {
             if (src.isBlank()) fail("empty expression")
@@ -259,34 +275,34 @@ class ScalingExpression private constructor(val source: String, private val root
         private fun ternary(): Node {
             val c = or()
             if (!eat("?")) return c
-            val a = ternary()
+            val a = nested { ternary() }
             if (!eat(":")) fail("expected ':'")
-            return Ternary(c, a, ternary())
+            return Ternary(c, a, nested { ternary() })
         }
 
         private fun or(): Node {
             var n = and()
-            while (eat("||")) n = Binary("||", n, and())
+            while (eat("||")) n = binary("||", n, and())
             return n
         }
 
         private fun and(): Node {
             var n = cmp()
-            while (eat("&&")) n = Binary("&&", n, cmp())
+            while (eat("&&")) n = binary("&&", n, cmp())
             return n
         }
 
         private fun cmp(): Node {
             val n = add()
-            for (op in listOf("==", "!=", "<=", ">=", "<", ">")) if (eat(op)) return Binary(op, n, add())
+            for (op in listOf("==", "!=", "<=", ">=", "<", ">")) if (eat(op)) return binary(op, n, add())
             return n
         }
 
         private fun add(): Node {
             var n = mul()
             while (true) n = when {
-                eat("+") -> Binary("+", n, mul())
-                eat("-") -> Binary("-", n, mul())
+                eat("+") -> binary("+", n, mul())
+                eat("-") -> binary("-", n, mul())
                 else -> return n
             }
         }
@@ -294,23 +310,23 @@ class ScalingExpression private constructor(val source: String, private val root
         private fun mul(): Node {
             var n = unary()
             while (true) n = when {
-                eat("*") -> Binary("*", n, unary())
-                eat("/") -> Binary("/", n, unary())
-                eat("%") -> Binary("%", n, unary())
+                eat("*") -> binary("*", n, unary())
+                eat("/") -> binary("/", n, unary())
+                eat("%") -> binary("%", n, unary())
                 else -> return n
             }
         }
 
         private fun unary(): Node = when {
-            eat("-") -> Unary('-', unary())
-            eat("+") -> unary()
-            peekIs("!") && !peekIs("!=") -> { eat("!"); Unary('!', unary()) }
+            eat("-") -> Unary('-', nested { unary() })
+            eat("+") -> nested { unary() }
+            peekIs("!") && !peekIs("!=") -> { eat("!"); Unary('!', nested { unary() }) }
             else -> power()
         }
 
         private fun power(): Node {
             val n = primary()
-            return if (eat("^")) Binary("^", n, unary()) else n
+            return if (eat("^")) binary("^", n, nested { unary() }) else n
         }
 
         private fun primary(): Node {
@@ -319,7 +335,7 @@ class ScalingExpression private constructor(val source: String, private val root
             val c = src[i]
             if (c == '(') {
                 i++
-                val n = ternary()
+                val n = nested { ternary() }
                 if (!eat(")")) fail("expected ')'")
                 return n
             }
@@ -343,7 +359,7 @@ class ScalingExpression private constructor(val source: String, private val root
         private fun call(name: String, start: Int): Node {
             val args = ArrayList<Node>()
             if (!eat(")")) {
-                do args += ternary() while (eat(","))
+                do args += nested { ternary() } while (eat(","))
                 if (!eat(")")) fail("expected ')'")
             }
             val arity = ARITY[name] ?: run { i = start; fail("unknown function '$name'") }
@@ -386,6 +402,8 @@ class ScalingExpression private constructor(val source: String, private val root
             throw IllegalArgumentException("Invalid expression at $i: $msg in \"$src\"")
 
         companion object {
+            private const val MAX_NESTING = 64
+            private const val MAX_OPERATORS = 300
             private const val MANY = Int.MAX_VALUE
             val ARITY: Map<String, IntRange> = mapOf(
                 "min" to 1..MANY, "max" to 1..MANY, "clamp" to 3..3, "pow" to 2..2, "sqrt" to 1..1,

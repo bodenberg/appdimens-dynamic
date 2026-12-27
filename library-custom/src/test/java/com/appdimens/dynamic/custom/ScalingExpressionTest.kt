@@ -110,4 +110,25 @@ class ScalingExpressionTest {
             assertTrue(e.message!!, e.message!!.contains("x.curve.expression") && e.message!!.contains("unknown variable 'base'"))
         }
     }
+
+    @Test
+    fun deepNesting_isAnErrorAndNotAStackOverflow() {
+        assertEquals(16f, scalingFormula("(".repeat(50) + "base" + ")".repeat(50)).resolve(phone).scale(16f), 0f)
+        assertEquals(216f, scalingFormula("base" + " + 1".repeat(200)).resolve(phone).scale(16f), 0f)
+        val refused = listOf(
+            "(".repeat(20_000) + "base" + ")".repeat(20_000), "-".repeat(20_000) + "base", "base" + " + 1".repeat(20_000),
+            "1 ? ".repeat(20_000) + "base", "1 ^ ".repeat(20_000) + "base",
+        )
+        for (formula in refused) assertRefused { ScalingExpression.parse(formula) }
+        assertRefused { ScalingStrategyJson.decode("""{"id":"s","notes":""" + "[".repeat(20_000) + "]".repeat(20_000) + "}") }
+    }
+
+    private fun assertRefused(load: () -> Unit) {
+        try {
+            load()
+        } catch (e: IllegalArgumentException) {
+            return
+        }
+        fail("expected an IllegalArgumentException")
+    }
 }

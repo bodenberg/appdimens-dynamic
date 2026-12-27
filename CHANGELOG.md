@@ -21,6 +21,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dat
 - Apps crashed with `NoSuchMethodError` when they used the Compose builders of a strategy module (`16.autoDp().asdp`, `16.powerDp().pwsdp`, …) or `autoResizeSquareSize`: R8 removed `@Composable` from the published AARs.
 - `appdimens-dynamic-units`: `10.mm`, `.cm`, `.inch` and the rest of the Compose `DimenPhysicalUnits` were missing from the published AAR.
 - Auto-resize candidates are computed as `min + i × step`. Adding the step repeatedly drifted in ranges with thousands of steps (0.095 px in the worst case measured) and could add or lose a candidate next to the maximum.
+- `appdimens-dynamic-custom`: formulas and JSON documents nested without end are refused with the normal error (more than 64 levels, or 300 operators in a formula). They crashed the app with a `StackOverflowError`, which matters for strategies loaded from remote config.
 - `physical-units.md` showed an import that does not exist.
 
 ## [3.2.0] - 2026-08-29
