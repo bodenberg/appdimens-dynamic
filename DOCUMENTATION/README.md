@@ -2,9 +2,15 @@
 
 This folder goes deeper into each **scaling strategy** in [AppDimens Dynamic](../README.md): what it is, the formula, how to import it, and when to pick each mode. Each strategy’s code lives in `com.appdimens.dynamic.compose.<strategy>` and `com.appdimens.dynamic.code.<strategy>` with **no cross-imports** between strategies.
 
-**Modules (3.2.0):** principal `appdimens-dynamic` (scaled + core/common/plain); strategy modules `appdimens-dynamic-<strategy>`; BOM `appdimens-dynamic-bom`. See [README — Installation](../README.md#installation-v318) · [MODULES.md](MODULES.md).
+**Modules (3.2.0):** principal `appdimens-dynamic` (scaled + core/common/plain); strategy modules `appdimens-dynamic-<strategy>`; BOM `appdimens-dynamic-bom`. See [README — Installation](../README.md#installation-v320) · [MODULES.md](MODULES.md).
 
 ### 3.2.0 Changes
+
+- **The app decides the Compose version**: Compose is `compileOnly`, so the library neither ships nor pins it.
+- The consumer rules silence R8's "Missing class" notes about Compose classes.
+- `appdimens-missing-module-check.gradle.kts` prints the `compose-bom` version found.
+
+### 3.1.9 Changes
 
 - **Atomic fast-partition slot**: `metrics + partition` are now published as **one** `@Volatile` `FastPartitionSlot` — eliminates the race where a multi-window app could transiently resolve against another window's partition.
 - **Hardened race tests**: any wrong return value fails; each thread must get its own value back; new `concurrentSnapshots_neverReturnValueFromAnotherSnapshot` test.
@@ -28,7 +34,7 @@ For **cache, bypass, and performance**, see also [library/PERFORMANCE.md](../lib
 
 **KDoc export:** [index.md](index.md) · pages under [`KDOC/`](KDOC/).
 
-**Refresh KDoc:** Dokka output goes to the git-ignored `DOCUMENTATION2/` directory (`./gradlew :library:dokkaGenerateHtml`). The `KDOC/` pages committed here are a snapshot and may lag the source — prefer [library/PERFORMANCE.md](../library/PERFORMANCE.md) and the strategy guides for cache / modular behavior.
+**KDoc pages:** the `KDOC/` pages are a snapshot kept by hand (the Dokka plugin is switched off in the build) and may lag the source — prefer [library/PERFORMANCE.md](../library/PERFORMANCE.md) and the strategy guides for cache / modular behavior.
 
 **Note:** Dokka may show `ERROR CLASS` for some Compose types in exported pages (classpath resolution during generation), not a library runtime error.
 

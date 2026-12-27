@@ -1,7 +1,7 @@
-//[AppDimens SDP, HDP, WDP: Scalable Width and Height Dimensions](../../index.md)/[com.appdimens.dynamic.compose.percent](index.md)/[pwemPhi](wem-phi.md)
+//[AppDimens SDP, HDP, WDP: Scalable Width and Height Dimensions](../../index.md)/[com.appdimens.dynamic.compose.percent](index.md)/[pwemPhi](pwem-phi.md)
 
 # pwemPhi
 
-val [Number](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-number/index.html).[pwemPhi](wem-phi.md): ERROR CLASS: Symbol not found for TextUnit
+val [Number](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-number/index.html).[pwemPhi](pwem-phi.md): ERROR CLASS: Symbol not found for TextUnit
 
 i variant explicitly with ignoreMultiWindows

@@ -1,7 +1,7 @@
 # Density strategy (`compose.density` / `code.density`)
 
 **Artifact:** `io.github.bodenberg:appdimens-dynamic-density:3.2.0` (`:library-density`)
-See [MODULES.md](MODULES.md) · [README installation](../README.md#installation-v317)
+See [MODULES.md](MODULES.md) · [README installation](../README.md#installation-v320)
 
 **Same API surface as scaled** with prefixes `dsdp` / `dhdp` / `dwdp` / `dssp` / … — see [COMPOSE-API-CONVENTIONS.md §3](COMPOSE-API-CONVENTIONS.md#3-strategy-prefix-map-mirror-of-scaled).
 

@@ -21,7 +21,7 @@ Common suffixes: **`a`** = aspect ratio; **`i`** = ignore multi-window; **`ia`**
 
 ## How to use
 
-**Compose** — import extensions from `com.appdimens.dynamic.compose.scaled` (the package that exposes `sdp`, `hdp`, `wdp`, `ssp`, etc.):
+**Compose** — import extensions from `com.appdimens.dynamic.compose` (the files are in `compose/scaled/`, but this is the package that exposes `sdp`, `hdp`, `wdp`, `ssp`, etc.):
 
 ```kotlin
 import com.appdimens.dynamic.compose.sdp

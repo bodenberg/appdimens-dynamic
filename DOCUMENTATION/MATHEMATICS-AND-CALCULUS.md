@@ -17,13 +17,14 @@ Consistent parameter inputs establish standard behavior across all dimension com
 |:---:|:---|
 | $$b$$ | Base scalar value provided by the application natively (usually constrained to standard dp or sp). |
 | $$d$$ | Effective target axis constraint (width vs height) validated post-rotation logic via `DimenCalculationPlumbing`. |
-| $$w, h$$ | Hardware screen `screenWidthDp` and `screenHeightDp`. |
+| $$w, h$$ | `screenWidthDp` and `screenHeightDp` of the current window (not of the physical display). |
 | $$s_{min}, s_{max}$$ | Mathematical limits: Shorter/Longer boundary conditions in `dp` extracted universally. |
 | $$sw$$ | The `smallestScreenWidthDp` threshold in device orientation logic. |
 | $$\rho$$ | System Aspect Ratio: $$\rho = s_{max} / s_{min}$$ (Guarded against computational Zero). |
 | $$r_{AR}$$ | Standardized Aspect Ratio normalized against the native base. $$r_{AR} = \rho / 1.78$$ |
 | $$L_{AR}$$ | Logarithmic normalizer representing device stretch: $$L_{AR} = \ln(r_{AR})$$ |
-| $$k$$ | Dynamic system sensitivity mapping or User-injected correction modifier ($$k$$). |
+| $$k$$ | Aspect-ratio sensitivity: the default $$k_{def} = 0.08 / 30 \approx 0.0026667$$, or the value passed as `customSensitivityK`. |
+| $$\iota_{adj}$$ | Adjustment scale $$0.10 / 30 = 1/300$$ (`DimenCache.ADJUSTMENT_SCALE`). |
 
 ---
 
@@ -37,7 +38,7 @@ const val REFERENCE_ASPECT_RATIO = 1.78f
 ```
 
 **Geometric Corollaries:**
-- $$Base\ Diagonal = \sqrt{300^2 + 533^2} \approx 611.63\text{dp}$$
+- $$Base\ Diagonal = \sqrt{300^2 + 533^2} \approx 611.63\text{dp}$$ (the code uses `BASE_DIAGONAL_DP = 611.6305f`)
 - $$Base\ Perimeter = 300 + 533 = 833\text{dp}$$
 - $$Scale\ Factor (\iota) = 1 / 300 \approx 0.0033333334$$
 
@@ -81,17 +82,19 @@ journey
 
 ## 4. Fundamental Dimension Engine Routines
 
-Algorithms dictate absolute dimension translations based on injected strategy vectors. All variables operate linearly unless Multi-Window/Desktop protocols enforce default return blocks (`bypass` triggers).
+Algorithms dictate absolute dimension translations based on injected strategy vectors. With the `i` suffix (`ignoreMultiWindows`), a value resolved while the app is in multi-window is returned **unscaled**, before any formula below.
 
 ### 4.1 The Scaled Engine Default (Linear Translation)
 Function path: `DimenCache.calculateRawScaling(baseValue, applyAspectRatio)`
 
 *   **Aspect Ratio (OFF):** 
-    $$Output = b \cdot (sw \cdot \iota)$$
+    $$Output = b \cdot (d \cdot \iota)$$
 *   **Aspect Ratio (ON + NO Custom Sensitivity):**
-    $$Output = b \cdot \texttt{f.arMultiplier}$$
+    $$Output = b \cdot \left[1 + (d - 300) \cdot (\iota_{adj} + k_{def} \cdot L_{AR})\right]$$
 *   **Aspect Ratio (ON + Injection \(k\)):**
-    $$Output = b \cdot \left[1 + (sw - 300) \cdot (\iota_{adj} + k \cdot L_{AR})\right]$$
+    $$Output = b \cdot \left[1 + (d - 300) \cdot (\iota_{adj} + k \cdot L_{AR})\right]$$
+
+For `sdp` / `ssp` the axis is $$d = sw$$ and the bracket with $$k_{def}$$ is the precomputed `defaultScaledAspectRatioMultiplier`. `hdp` reads $$h$$, `wdp` reads $$w$$, and an inverter (`Ph`, `Lw`, …) can replace the axis in one orientation.
 
 ### 4.2 Comprehensive Strategy Formulas
 
@@ -100,12 +103,19 @@ Function path: `DimenCache.calculateRawScaling(baseValue, applyAspectRatio)`
 
 | Strategy Class | Mathematical Formalization | Base Operational Logic |
 |:---|:---|:---|
-| **Percent** | $$Output = b \cdot d \cdot \iota$$ | Standard relative mapping mapped to constraints without bounds injection. |
+| **Percent** (`psdp`…) | $$Output = b \cdot d \cdot \iota$$ | Same factor as Scaled, `a` suffix included. |
+| **Percent** (`space*`) | $$Output = \frac{p}{100} \cdot d$$ | A literal percentage $$p$$ of the window; no reference frame and no aspect ratio. |
+| **Auto** | $$d \le 480:\ b \cdot d \cdot \iota$$ <br> $$d > 480:\ b \cdot \left(1.6 + 0.4 \ln\left(1 + \frac{d - 480}{300}\right)\right)$$ | Linear on phones, logarithmic growth on tablets and TVs. |
 | **Power** | $$Output = b \cdot (d / 300)^{0.75}$$ | Sublinear progression; dimensions expand at reduced magnitudes mitigating ultra-large bounds overlap. |
-| **Fluid** | $$v = \text{LeRP}\left([320,768], b\cdot 0.8, b\cdot 1.2\right)$$ | Smooth threshold scaling restricted to web-standard device margins. |
-| **Logarithmic** | $$Output = b \cdot \left(1 \pm 0.4 \cdot \ln(\dots)\right)$$ | High damping factor pushing text limits safely regardless of tablet geometry bounds. |
-| **Diagonal** | $$Output = b \cdot \left(\frac{\sqrt{s_{min}^2 + s_{max}^2}}{611.63}\right)$$ | Mapping visual boundaries accurately to hypotenuse scale. |
-| **Fill & Fit** | $$Fill = b \cdot \max(r_w, r_h)$$ <br> $$Fit = b \cdot \min(r_w, r_h)$$ | Max bounds enforcement referencing explicit screen fractions to image frames. |
+| **Fluid** | $$Output = b \cdot \left(0.8 + 0.4 \cdot t\right),\ t = \frac{d - 320}{448}$$ limited to $$[0, 1]$$ | From 0.8 b at 320 dp or less to 1.2 b at 768 dp or more. |
+| **Interpolated** | $$Output = b \cdot \left(1 + (d \cdot \iota - 1) \cdot 0.5\right)$$ | Halfway between the base and Scaled. |
+| **Logarithmic** | $$Output = b \cdot \left(1 + 0.4 \cdot \ln(d / 300)\right)$$ | High damping factor pushing text limits safely regardless of tablet geometry bounds. |
+| **Diagonal** | $$Output = b \cdot \left(\frac{\sqrt{s_{min}^2 + s_{max}^2}}{611.6305}\right)$$ | Diagonal of the window over the reference diagonal. |
+| **Perimeter** | $$Output = b \cdot \frac{s_{min} + s_{max}}{833}$$ | Sum of both sides over the reference sum. |
+| **Fill & Fit** | $$Fill = b \cdot \max(r_w, r_h)$$ <br> $$Fit = b \cdot \min(r_w, r_h)$$ | $$r_w = s_{min} / 300$$ and $$r_h = s_{max} / 533$$: cover and contain. |
+| **Density** | $$Output = b \cdot densityDpi / 160$$ | Follows the density bucket, not the size of the window. |
+
+**Aspect ratio (`a`) in the other strategies.** Scaled and the Percent tokens use the additive form of §4.1. Every other strategy multiplies its result by $$1 + k \cdot L_{AR}$$; Fill, Fit, Diagonal and Perimeter included.
 
 ### 4.3 Custom Strategies (`appdimens-dynamic-custom`)
 
@@ -147,7 +157,8 @@ The resize model calculates optimal dimension capacity isolated inherently from 
 **Subsystem Mathematics (`ResizeMath.kt`)**
 1. **Linear Candidate Creation:** Generating isolated step parameters defining bounds:
     $$C = \{ Min, Min+Step, Min+2\cdot Step \dots Max \}$$
-2. **Binary Search Analysis:** Operates $\mathcal{O}(\log n)$ tests querying an injected boolean Lambda against geometric constraints returning the Absolute Optimal Max size before overflow.
+    $$Max$$ is always a candidate, even when the step does not land on it. At most 4096 candidates are kept: with a very small step, what lies beyond them ($$Max$$ included) is dropped. A reversed range is swapped, and $$Step \le 0$$ leaves only $$Min$$.
+2. **Binary Search Analysis:** Operates $\mathcal{O}(\log n)$ tests querying an injected boolean Lambda against geometric constraints returning the largest candidate that fits, or `0` when none does.
 3. **Data Integrity:** Employs physical conversion filters evaluating natively: `require(density > 0)`, shifting values dynamically prior to geometric validation.
 
 ---

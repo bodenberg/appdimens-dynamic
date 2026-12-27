@@ -116,7 +116,7 @@ sequenceDiagram
 |:---|:---|
 | **ARM64 Cache Desynchronization** | Cache primitives strictly tagged with `@Volatile`. Active concurrency verified in `DimenCacheRaceTest`. |
 | **R8 Heavy Obfuscation Stripping** | Dedicated consumer rules preserving reflection vectors unstripped (Refer to [R8-PROGUARD.md](../R8-PROGUARD.md)) |
-| **Dokka HTML API Drift** | Dokka output is generated locally into the git-ignored `DOCUMENTATION2/` directory; committed `KDOC/` pages are a snapshot that may lag the source. |
+| **Dokka HTML API Drift** | The Dokka plugin is switched off in the build; the committed `KDOC/` pages are a snapshot kept by hand that may lag the source. |
 
 ---
 
