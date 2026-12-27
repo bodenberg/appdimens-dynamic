@@ -1,7 +1,7 @@
 # Physical units (`compose` + `code.units`)
 
-**Artifact:** `io.github.bodenberg:appdimens-dynamic-units:3.2.0` (`:library-units`)
-See [MODULES.md](MODULES.md) · [README installation](../README.md#installation-v320)
+**Artifact:** `io.github.bodenberg:appdimens-dynamic-units:3.3.0` (`:library-units`)
+See [MODULES.md](MODULES.md) · [README installation](../README.md#installation-v330)
 
 ## What it is
 

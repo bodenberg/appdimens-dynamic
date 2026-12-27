@@ -6,16 +6,16 @@ You write **once** and your code automatically adapts to any device. The library
 
 ---
 
-## Installation (v3.2.0)
+## Installation (v3.3.0)
 
 ```kotlin
-implementation(platform("io.github.bodenberg:appdimens-dynamic-bom:3.2.0"))
+implementation(platform("io.github.bodenberg:appdimens-dynamic-bom:3.3.0"))
 implementation("io.github.bodenberg:appdimens-dynamic")
 implementation("io.github.bodenberg:appdimens-dynamic-percent")
 implementation("io.github.bodenberg:appdimens-dynamic-resize")
 ```
 
-Without the BOM, pin `:3.2.0` on each coordinate. Details: [README](./README.md#installation-v320) · [MODULES.md](./DOCUMENTATION/MODULES.md).
+Without the BOM, pin `:3.3.0` on each coordinate. Details: [README](./README.md#installation-v330) · [MODULES.md](./DOCUMENTATION/MODULES.md).
 
 | Strategy in this guide | Maven module |
 |------------------------|--------------|
@@ -645,7 +645,7 @@ There are helpers in **`com.appdimens.dynamic.code.units`** for non-Compose code
 
 **Idea:** When none of the strategies above feels right, describe the scaling yourself: the design frame you drew on, how fast sizes grow and the limits. You can also say "on tablets, do this instead".
 
-Add `implementation("io.github.bodenberg:appdimens-dynamic-custom")` (new: not on Maven Central yet, it comes with the next release), then:
+Add `implementation("io.github.bodenberg:appdimens-dynamic-custom")`, then:
 
 ```kotlin
 import com.appdimens.dynamic.custom.*

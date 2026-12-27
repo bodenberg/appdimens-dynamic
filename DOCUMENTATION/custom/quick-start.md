@@ -9,8 +9,6 @@ dependencies {
 }
 ```
 
-> New module: it is not on Maven Central yet and comes with the next release. Until then, run `CI=true ./gradlew publishToMavenLocal` (without `CI=true` the build asks for a signing key) in this repository and add `mavenLocal()` to your repositories.
-
 ```kotlin
 import com.appdimens.dynamic.custom.*            // strategies
 import com.appdimens.dynamic.compose.custom.*    // Compose: 16.cdp(…), 14.csp(…)

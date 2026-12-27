@@ -111,7 +111,7 @@ dependencies {
     api(project(":library-custom"))
 
     // Maven Central (release consumers) — preferred with BOM:
-    // implementation(platform("io.github.bodenberg:appdimens-dynamic-bom:3.2.0"))
+    // implementation(platform("io.github.bodenberg:appdimens-dynamic-bom:3.3.0"))
     // implementation("io.github.bodenberg:appdimens-dynamic")
     // implementation("io.github.bodenberg:appdimens-dynamic-percent")
     // …

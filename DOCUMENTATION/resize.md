@@ -1,7 +1,7 @@
 # Resize module (`compose.resize` / `code.resize`)
 
-**Artifact:** `io.github.bodenberg:appdimens-dynamic-resize:3.2.0` (`:library-resize`)
-See [MODULES.md](MODULES.md) · [README installation](../README.md#installation-v320)
+**Artifact:** `io.github.bodenberg:appdimens-dynamic-resize:3.3.0` (`:library-resize`)
+See [MODULES.md](MODULES.md) · [README installation](../README.md#installation-v330)
 
 ## What it is
 
