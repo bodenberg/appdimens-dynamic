@@ -1,6 +1,6 @@
 # AppDimens Dynamic — library map (concise)
 
-**Modules (3.1.9):** [DOCUMENTATION/MODULES.md](https://github.com/bodenberg/appdimens-dynamic/blob/3.2.0/DOCUMENTATION/MODULES.md)
+**Modules (3.2.0):** [DOCUMENTATION/MODULES.md](https://github.com/bodenberg/appdimens-dynamic/blob/3.2.0/DOCUMENTATION/MODULES.md)
 
 **Doc base (Git ref `3.2.0`):** [https://github.com/bodenberg/appdimens-dynamic/blob/3.2.0/](https://github.com/bodenberg/appdimens-dynamic/blob/3.2.0/)
 
@@ -8,7 +8,7 @@ This file supplements [SKILL.md](SKILL.md). Read it when you need **package loca
 
 ## Module layout
 
-Paths at Git ref **`3.1.9`**. Full Gradle/Maven matrix: [MODULES.md](https://github.com/bodenberg/appdimens-dynamic/blob/3.2.0/DOCUMENTATION/MODULES.md) · [library-map.md](library-map.md).
+Paths at Git ref **`3.2.0`**. Full Gradle/Maven matrix: [MODULES.md](https://github.com/bodenberg/appdimens-dynamic/blob/3.2.0/DOCUMENTATION/MODULES.md) · [library-map.md](library-map.md).
 
 - **`com.appdimens.dynamic.common`** — `DpQualifier`, `Inverter`, `Orientation`, `UiModeType`, `UnitType`, `DpQualifierEntry`.
 - **`com.appdimens.dynamic.core`** — `DimenMetrics` (immutable per-window snapshot, eager AR computation), `DimenCache` (snapshot-partitioned; event-driven config watcher; specialized kernels: `resolveSdpPx`/`resolveSdpaPx`/`resolveHdpPx`/`resolveWdpPx` + DP variants; `fastMetricsForCode` for non-Compose fast lane; no persistence since 3.1.8), `StrategyFactorRegistry` / `SharedScreenMetrics` (compat only), `MissingModule`, `DimenCalculationPlumbing`, `DesignScaleConstants`, `AspectRatioLookup` (exact `ln`), `PercentSpaceMath` / `ResizeMath` / `ResizeBound`, Compose (`AppDimensProvider`, `LocalDimenMetrics`, stamps, `rememberDimen*`).

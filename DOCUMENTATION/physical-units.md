@@ -1,7 +1,7 @@
 # Physical units (`compose` + `code.units`)
 
 **Artifact:** `io.github.bodenberg:appdimens-dynamic-units:3.2.0` (`:library-units`)
-See [MODULES.md](MODULES.md) · [README installation](../README.md#installation-v317)
+See [MODULES.md](MODULES.md) · [README installation](../README.md#installation-v320)
 
 ## What it is
 
@@ -68,7 +68,7 @@ Modifier.height(2.5f.cm.dp)
 
 Use **`UnitType`** (`MM`, `CM`, `INCH`, `SP`, `DP`, `PX`, …) with `radius` and `unitSizeInDp`.
 
-> **Note:** the former name `unitSizePerPx` was renamed to **`unitSizeInDp`** (values are in **dp**, not raw pixels). Regenerate KDoc with Dokka + `python3 scripts/sync_kdoc_from_dokka_html.py` if exported pages still show the old name.
+> **Note:** the former name `unitSizePerPx` was renamed to **`unitSizeInDp`** (values are in **dp**, not raw pixels).
 
 ## Why use it
 

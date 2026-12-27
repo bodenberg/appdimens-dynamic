@@ -1,7 +1,7 @@
 # Resize module (`compose.resize` / `code.resize`)
 
 **Artifact:** `io.github.bodenberg:appdimens-dynamic-resize:3.2.0` (`:library-resize`)
-See [MODULES.md](MODULES.md) · [README installation](../README.md#installation-v317)
+See [MODULES.md](MODULES.md) · [README installation](../README.md#installation-v320)
 
 ## What it is
 
@@ -9,7 +9,7 @@ See [MODULES.md](MODULES.md) · [README installation](../README.md#installation-
 
 ## Calculation used
 
-- Build a table of candidate **pixels** from `minPx` to `maxPx` with `stepPx` granularity (`buildResizeStepsPx` in `ResizeMath.kt` — implemented with a pre-sized **`FloatArray`**, no boxed `Float` allocations).
+- Build a table of candidate **pixels** from `minPx` to `maxPx` with `stepPx` granularity (`buildResizeStepsPx` in `ResizeMath.kt` — implemented with a pre-sized **`FloatArray`**, no boxed `Float` allocations). Candidate *i* is `min + i × step`; `max` is always the last candidate, even when the step does not land on it, and a table holds at most 4,096 candidates.
 - **Binary search** (`findLargestFittingResizePx`) finds the largest candidate for which a “fits” predicate is true. If **no** candidate satisfies `fits`, the result is **`0f`** (including when the step table has a **single** element that does not fit).
 - For Compose text, each **sp** candidate is measured with `rememberTextMeasurer` and `Constraints(maxWidth, maxHeight)` aligned to local style; only `fontSize` is swept.
 - Variants with **box-local percent** (`autoResize*Percent`) and **`ResizeBound`** for **screen-axis** percent (sw / w / h) or fixed dp/sp — see the main README and `ResizeBound.kt`. **`ResizeBound.resolveToPx`** requires **`density > 0`** and clamps negative dp/sp and out-of-range percent inputs to safe bounds.

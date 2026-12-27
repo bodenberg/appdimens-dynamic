@@ -10,11 +10,11 @@ The scaling logic:
 
 Checks [DimenCache](../com.appdimens.dynamic.core/-dimen-cache/index.md) first. On a cache hit, returns the precomputed value; otherwise, computes via [calculateFluidDpCompose](calculate-fluid-dp-compose.md) and stores it.
 
-Uses [DimenCache](../com.appdimens.dynamic.core/-dimen-cache/index.md). Fluid is **not** on the always-bypass list — see [library/PERFORMANCE.md](../../../../library/PERFORMANCE.md).
+Uses [DimenCache](../com.appdimens.dynamic.core/-dimen-cache/index.md). Fluid is **not** on the always-bypass list — see [library/PERFORMANCE.md](../../../library/PERFORMANCE.md).
 
 The remember block ensures recalculation only when configuration changes.
 
-⚠️ **Cache note**: `FLUID` uses the snapshot cache (not `shouldBypassCache`). See [library/PERFORMANCE.md](../../../../library/PERFORMANCE.md).
+⚠️ **Cache note**: `FLUID` uses the snapshot cache (not `shouldBypassCache`). See [library/PERFORMANCE.md](../../../library/PERFORMANCE.md).
 
 PT Converte um [Number](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-number/index.html) (valor Dp base) em um Dp dinamicamente escalado para uso no Jetpack Compose.
 

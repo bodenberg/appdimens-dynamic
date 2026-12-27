@@ -1,7 +1,7 @@
 # Percent strategy (`compose.percent` / `code.percent`)
 
 **Artifact:** `io.github.bodenberg:appdimens-dynamic-percent:3.2.0` (`:library-percent`)
-See [MODULES.md](MODULES.md) · [README installation](../README.md#installation-v317)
+See [MODULES.md](MODULES.md) · [README installation](../README.md#installation-v320)
 
 ## What it is
 
@@ -13,7 +13,7 @@ See [MODULES.md](MODULES.md) · [README installation](../README.md#installation-
 ## Calculation used
 
 - **psdp / phdp / pwdp:** in `calculatePercentDpCompose`, without AR: `base × dim × (1/300)`. With AR: aligned with adjustment from difference vs 300 dp and `logNormalizedAr` (as scaled with AR).
-- **`space*`:** always computes a **length** in dp (or px for `*Px`), including in **multi-window** when the library’s heuristic marks the window as constrained: the axis read is still the **current** window’s `screenWidthDp` / `screenHeightDp` / `smallestScreenWidthDp` (or the reference length). Variants with **`i`** pass `ignoreMultiWindows = true` into the pipeline (affects **psdp**-style scaling elsewhere; **`space*`** still returns a fractional length, not a raw `50` for “50%”).
+- **`space*`:** always computes a **length** in dp (or px for `*Px`), including in **multi-window** when the library’s heuristic marks the window as constrained: the axis read is still the **current** window’s `screenWidthDp` / `screenHeightDp` / `smallestScreenWidthDp` (or the reference length). Variants with **`i`** are different: while the window is constrained by multi-window they return the **receiver itself** in dp (`50.spaceWi` is 50 dp, not 50% of the window). The variants with an explicit reference length (`spaceI(reference)`) always return the percentage.
 
 Suffixes **`a`**, **`i`**, **`ia`** and **inverters** follow the global library pattern.
 
@@ -37,7 +37,7 @@ Use **`space*`** when you need a **literal screen percentage**; use **`psdp`…*
 
 ## Literal `space*` API (`compose.percent` — `DimenPercentSpace.kt`)
 
-**Contract:** the **receiver** is the percentage **0–100** (e.g. `10` → 10% of the chosen axis or reference). **`i`** / **`Wi`** / **`Swi`** / … variants set `ignoreMultiWindows = true` for APIs that forward that flag; **`space*`** results remain **dp** (or **px**) derived from the same percentage formula, not the literal receiver value.
+**Contract:** the **receiver** is the percentage **0–100** (e.g. `10` → 10% of the chosen axis or reference). **`i`** / **`Wi`** / **`Swi`** / … variants set `ignoreMultiWindows = true`: in multi-window the axis variants return the receiver as plain dp, as `16.sdpi` does. In full screen, and always with a reference length, the percentage formula applies.
 
 ### Screen-axis `Dp` / px (no extra args)
 
@@ -84,7 +84,7 @@ Use **`space*`** when you need a **literal screen percentage**; use **`psdp`…*
 | `spaceSpi(reference: Dp)` / `spaceSpi(reference: Number)` | `TextUnit` + `i` | `10.spaceSpi(200.dp)` |
 | `spaceSpPx` / `spaceSpiPx` | `Float` | `10.spaceSpPx(200.dp)` |
 
-**Recommendation:** prefer **`spaceW` / `spaceSw` / `spaceH`** for true layout %-columns; keep **`psdp`** for token-style scaling. For **`psdp` / `pssp`** and other scaled-style APIs, test **`i`** in split-screen (may return **unscaled base** when the multi-window heuristic applies); **`space*`** keeps the **% of axis** semantics.
+**Recommendation:** prefer **`spaceW` / `spaceSw` / `spaceH`** for true layout %-columns; keep **`psdp`** for token-style scaling. For **`psdp` / `pssp`** and other scaled-style APIs, test **`i`** in split-screen (returns the **unscaled base** when the multi-window heuristic applies); so do **`spaceWi`**, **`spaceSwi`** and **`spaceHi`**. Without `i`, **`space*`** is always a **% of the axis**.
 
 ## Why use it
 
@@ -102,6 +102,6 @@ For layouts where size should track one screen edge **uniformly**, or for “alw
 
 ## Recommended usage strategy
 
-Define most UI tokens with **scaled**; reserve **percent** where the design spec is **explicitly** percentage-based or linear along an edge. Validate multi-window behavior for **`psdp`** / **`i`**; **`space*`** continues to express a true **% of window** in dp.
+Define most UI tokens with **scaled**; reserve **percent** where the design spec is **explicitly** percentage-based or linear along an edge. Validate multi-window behavior for **`psdp`** / **`i`**; **`space*`** without `i` continues to express a true **% of window** in dp.
 
 [Back to index](README.md)

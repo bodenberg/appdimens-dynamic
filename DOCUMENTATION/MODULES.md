@@ -47,7 +47,7 @@ dependencies {
 }
 ```
 
-Without the BOM, pin the same version on each coordinate. See [README — Installation](../README.md#installation-v317).
+Without the BOM, pin the same version on each coordinate. See [README — Installation](../README.md#installation-v320).
 
 ## Core layout
 
