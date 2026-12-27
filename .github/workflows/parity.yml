@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: "21" }
       - uses: gradle/actions/setup-gradle@v5
-        with: { gradle-version: "8.14.3" }
+        with: { gradle-version: "8.14.9" }
       - name: Regenerate vectors from the verbatim kernels
         run: |
           cp tools/parity/parity-vectors.json /tmp/committed.json
