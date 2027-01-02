@@ -5,7 +5,7 @@
 <p align="center">
   <img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=26d589a2-8389-425c-a90d-3e629e399d57" />
   <a href="https://github.com/bodenberg/appdimens-dynamic/releases" title="Releases">
-    <img src="https://img.shields.io/badge/version-3.3.0-blue.svg" alt="Version 3.3.0">
+    <img src="https://img.shields.io/badge/version-3.2.0-blue.svg" alt="Version 3.2.0">
   </a>
   &nbsp;
   <a href="LICENSE" title="Apache License 2.0">
@@ -106,15 +106,15 @@ Same token names and the same math on every platform — [hub](https://github.co
 
 <!-- appdimens-family:end -->
 
-## Installation (v3.3.0)
+## Installation (v3.2.0)
 
-**3.3.0** keeps the modular packaging introduced in **3.1.6**: the library ships as a **principal** artifact (`common` + `core` + **scaled** + `plain`) plus optional strategy modules. Kotlin packages and imports are unchanged.
+**3.2.0** keeps the modular packaging introduced in **3.1.6**: the library ships as a **principal** artifact (`common` + `core` + **scaled** + `plain`) plus optional strategy modules. Kotlin packages and imports are unchanged.
 
 ### With BOM
 
 ```kotlin
 dependencies {
-    implementation(platform("io.github.bodenberg:appdimens-dynamic-bom:3.3.0"))
+    implementation(platform("io.github.bodenberg:appdimens-dynamic-bom:3.2.0"))
 
     implementation("io.github.bodenberg:appdimens-dynamic")
 
@@ -131,8 +131,8 @@ dependencies {
     implementation("io.github.bodenberg:appdimens-dynamic-perimeter")
     implementation("io.github.bodenberg:appdimens-dynamic-resize")
     implementation("io.github.bodenberg:appdimens-dynamic-units")
-    // your own strategies (see below)
-    implementation("io.github.bodenberg:appdimens-dynamic-custom")
+    // your own strategies (see below); not on Maven Central yet, it comes with the next release
+    // implementation("io.github.bodenberg:appdimens-dynamic-custom")
 }
 ```
 
@@ -141,7 +141,7 @@ dependencies {
 If you import `com.appdimens.dynamic.compose.<strategy>` (or `code.<strategy>`) without adding the matching artifact, the Gradle check `checkAppDimensModules` fails with a line such as:
 
 ```text
-Missing AppDimens module for import …percent… — add: implementation("io.github.bodenberg:appdimens-dynamic-percent:3.3.0")
+Missing AppDimens module for import …percent… — add: implementation("io.github.bodenberg:appdimens-dynamic-percent:3.2.0")
 ```
 
 Apply the same check in your app with:
@@ -156,9 +156,9 @@ Runtime helper: `com.appdimens.dynamic.core.MissingModule` (package → Maven co
 
 ```kotlin
 dependencies {
-    implementation("io.github.bodenberg:appdimens-dynamic:3.3.0")
-    implementation("io.github.bodenberg:appdimens-dynamic-percent:3.3.0")
-    // same satellites as above, each with :3.3.0
+    implementation("io.github.bodenberg:appdimens-dynamic:3.2.0")
+    implementation("io.github.bodenberg:appdimens-dynamic-percent:3.2.0")
+    // same satellites as above, each with :3.2.0
 }
 ```
 
@@ -426,7 +426,7 @@ Other strategies (**percent**, **power**, **fluid**, **auto**, **diagonal**, **f
 | Resource | Use for |
 |----------|---------|
 | [DOCUMENTATION/README.md](DOCUMENTATION/README.md) | Per-strategy explanations |
-| [DOCUMENTATION/MODULES.md](DOCUMENTATION/MODULES.md) | Gradle/Maven module graph (3.3.0) |
+| [DOCUMENTATION/MODULES.md](DOCUMENTATION/MODULES.md) | Gradle/Maven module graph (3.2.0) |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in each version |
 | [COMPOSE-API-CONVENTIONS.md](DOCUMENTATION/COMPOSE-API-CONVENTIONS.md) | Every Compose property & facilitator (scaled catalog + prefix map) |
 | [DOCUMENTATION/index.md](DOCUMENTATION/index.md) | Markdown API index (KDoc export) |
@@ -473,16 +473,6 @@ Other strategies (**percent**, **power**, **fluid**, **auto**, **diagonal**, **f
 | **New module `appdimens-dynamic-custom`** | Lets you define your own scaling strategies. The simplest form is one line of typed Kotlin with autocomplete: a factor (`CustomScaleStrategy { (width / 360f).coerceIn(0.85f, 1.8f) }`) or a final-value formula (`scalingFormula { base * pow(sw / 360f, 0.8f) }`), or the same formula as text for JSON (`scalingFormula("base * pow(sw / 360, 0.8)")`, `16.cdp("…")`). There is also a DSL (`scalingStrategy("brand") { … }`) or JSON (one format shared with every AppDimens platform). Curves: linear, power, logarithmic, interpolated, constant, breakpoints, a free-form text `expression("…")` (JSON-serializable, same result on every platform), or a pure `custom { }` lambda; plus a per-value `formula("…")`. Strategies support axes, reference frame, factor/value bounds, aspect ratio, font-scale policy, and rules per device class / screen range / orientation / multi-window. They can extend built-ins or presets. |
 | **APIs** | Compose: `16.cdp(Brand)` · `14.csp(Brand)` · `cdpPx` / `cspPx` · `ProvideScalingStrategy` · `Brand.dp(16)` · `explainCurrent()`. Views: `16.cdp(context, Brand)` (px) · `cdpDp` · `csp` · `cspUnits` · Java `DimenCustom`. |
 | **Core: `CalcType.CUSTOM`** | `DimenCache.buildCustomKey` puts the strategy id in the 16 sensitivity bits, so strategies never alias. Factor-only strategies take the one-multiply bypass lane; value-dependent ones are cached per window snapshot. |
-
-### What's New in 3.3.0
-
-| Change | Description |
-|--------|-------------|
-| **Compose builders no longer crash** | `16.autoDp().asdp`, `16.powerDp().pwsdp` and the builders of the other strategy modules, and `autoResizeSquareSize`, stopped the app with `NoSuchMethodError`: R8 had removed `@Composable` from the published AARs |
-| **Physical units in Compose** | `10.mm`, `.cm` and `.inch` were missing from the published `appdimens-dynamic-units` |
-| **Resize without drift** | Each candidate is `min + i × step`, so long ranges no longer gain or lose a step |
-| **`sdpPxiaPw`** | New name, in every strategy, for `sdpPwiaPx`, which still works and is deprecated |
-| **Custom strategies** | The new module above. Update all modules together: it needs the core of the same version |
 
 ### What's New in 3.2.0
 

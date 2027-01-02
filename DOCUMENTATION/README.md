@@ -2,15 +2,7 @@
 
 This folder goes deeper into each **scaling strategy** in [AppDimens Dynamic](../README.md): what it is, the formula, how to import it, and when to pick each mode. Each strategy’s code lives in `com.appdimens.dynamic.compose.<strategy>` and `com.appdimens.dynamic.code.<strategy>` with **no cross-imports** between strategies.
 
-**Modules (3.3.0):** principal `appdimens-dynamic` (scaled + core/common/plain); strategy modules `appdimens-dynamic-<strategy>`; BOM `appdimens-dynamic-bom`. See [README — Installation](../README.md#installation-v330) · [MODULES.md](MODULES.md).
-
-### 3.3.0 Changes
-
-- **New module `appdimens-dynamic-custom`**: your own strategies ([custom](custom/README.md)).
-- **Compose builders of the strategy modules and `autoResizeSquareSize` no longer crash** with `NoSuchMethodError`.
-- `10.mm`, `.cm`, `.inch` in Compose are back in `appdimens-dynamic-units`.
-- Resize candidates are `min + i × step`, without drift.
-- `sdpPxiaPw` replaces `sdpPwiaPx`, which is deprecated and still works.
+**Modules (3.2.0):** principal `appdimens-dynamic` (scaled + core/common/plain); strategy modules `appdimens-dynamic-<strategy>`; BOM `appdimens-dynamic-bom`. See [README — Installation](../README.md#installation-v320) · [MODULES.md](MODULES.md).
 
 ### 3.2.0 Changes
 
@@ -48,7 +40,7 @@ For **cache, bypass, and performance**, see also [library/PERFORMANCE.md](../lib
 
 ## Summary
 
-| Strategy | Maven artifact (3.3.0) | Document |
+| Strategy | Maven artifact (3.2.0) | Document |
 |----------|------------------------|----------|
 | **Unified math (all strategies)** | — | [MATHEMATICS-AND-CALCULUS.md](MATHEMATICS-AND-CALCULUS.md) |
 | **Module graph / packaging** | see [MODULES.md](MODULES.md) | [MODULES.md](MODULES.md) |
@@ -76,7 +68,7 @@ For **cache, bypass, and performance**, see also [library/PERFORMANCE.md](../lib
 - [PRD.md](PRD.md) · [PDR.md](PDR.md)
 
 0. [KDoc API — root index](index.md)  
-0a. [Modules — Maven/Gradle graph (3.3.0)](MODULES.md)  
+0a. [Modules — Maven/Gradle graph (3.2.0)](MODULES.md)  
 0b. [Mathematics & calculus — formal reference](MATHEMATICS-AND-CALCULUS.md)  
 1. [Compose API reference — conventions & scaled catalog](COMPOSE-API-CONVENTIONS.md)  
 2. [Scaled](scaled.md) — recommended starting point  
