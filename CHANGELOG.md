@@ -4,7 +4,7 @@ Changes of `appdimens-dynamic`, its strategy modules (`appdimens-dynamic-<strate
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dates are those of the [GitHub releases](https://github.com/bodenberg/appdimens-dynamic/releases).
 
-## [Unreleased]
+## [3.3.0] — not published yet
 
 ### Added
 
@@ -34,7 +34,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dat
 
 ### Known issues
 
-- Compose builders of the strategy modules, `autoResizeSquareSize` and the Compose physical units do not work in this version; see *Unreleased*. Simple tokens (`16.sdp`, `16.asdp`) do.
+- Compose builders of the strategy modules, `autoResizeSquareSize` and the Compose physical units do not work in this version; fixed in 3.3.0. Simple tokens (`16.sdp`, `16.asdp`) do.
 
 ## [3.1.9] - 2026-08-18
 
@@ -92,7 +92,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dat
 
 Earlier versions, and 3.1.3: see the [releases](https://github.com/bodenberg/appdimens-dynamic/releases) page.
 
-[Unreleased]: https://github.com/bodenberg/appdimens-dynamic/compare/3.2.0...main
+[3.3.0]: https://github.com/bodenberg/appdimens-dynamic/compare/3.2.0...3.3.0
 [3.2.0]: https://github.com/bodenberg/appdimens-dynamic/compare/3.1.9...3.2.0
 [3.1.9]: https://github.com/bodenberg/appdimens-dynamic/compare/3.1.8...3.1.9
 [3.1.8]: https://github.com/bodenberg/appdimens-dynamic/compare/3.1.7...3.1.8

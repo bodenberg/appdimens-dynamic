@@ -39,6 +39,6 @@ include(":library-units")
 include(":library-custom")
 include(":parity")
 
-// EN Benchmark module (3.2.0 vs Concorrente 1 vs Concorrente 2).
-// PT Módulo de benchmark (3.2.0 vs Concorrente 1 vs Concorrente 2).
+// EN Benchmark module (3.3.0 vs Concorrente 1 vs Concorrente 2).
+// PT Módulo de benchmark (3.3.0 vs Concorrente 1 vs Concorrente 2).
 include(":benchlab")

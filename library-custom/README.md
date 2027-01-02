@@ -6,7 +6,7 @@ Your own scaling strategies for AppDimens Dynamic: write the math in one line of
 implementation("io.github.bodenberg:appdimens-dynamic-custom")
 ```
 
-> New module: it is not on Maven Central yet and comes with the next release. Until then, run `CI=true ./gradlew publishToMavenLocal` (without `CI=true` the build asks for a signing key) in this repository and add `mavenLocal()` to your repositories.
+> New module: it is not on Maven Central yet and comes with the next release. Until then, run `CI=true ./gradlew publishToMavenLocal` (without `CI=true` the build asks for a signing key) in this repository, add `mavenLocal()` to your repositories and use version 3.3.0 of every module.
 
 ```kotlin
 val Product = CustomScaleStrategy { (width / 360f).coerceIn(0.85f, 1.80f) }   // factor
