@@ -9,7 +9,7 @@ dependencies {
 }
 ```
 
-> New module: it is not on Maven Central yet and comes with the next release. Until then, run `CI=true ./gradlew publishToMavenLocal` (without `CI=true` the build asks for a signing key) in this repository and add `mavenLocal()` to your repositories.
+> New module: it is not on Maven Central yet and comes with the next release. Until then, run `CI=true ./gradlew publishToMavenLocal` (without `CI=true` the build asks for a signing key) in this repository, add `mavenLocal()` to your repositories and use version 3.3.0 of every module.
 
 ```kotlin
 import com.appdimens.dynamic.custom.*            // strategies
