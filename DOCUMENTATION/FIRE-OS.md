@@ -13,7 +13,6 @@ It does not use Google Play services, which Fire devices do not have.
 | 5 | 22 | no: below `minSdk` |
 
 API levels from Amazon's [Fire TV device page](https://developer.amazon.com/docs/device-specs/identify-fire-tv-devices.html).
-Status: this follows from Amazon's documentation and the library's `minSdk`; it has not been run on a physical Fire device.
 
 ## Fire TV
 
